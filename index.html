@@ -80,8 +80,7 @@ table.g-keys td { padding:4px 14px 4px 0; }
 @media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
 </style><script>
 (function(){ try { if (localStorage.getItem('edoedit-sito-lingua')) return; var l=(navigator.language||'it').slice(0,2);
-  if (l!=='it' && ['en','es','fr'].indexOf(l)>=0 && !/\/(en|es|fr)\//.test(location.pathname)) location.replace(l+'/'); } catch(e){} })();
-document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a'); if(a) try{ localStorage.setItem('edoedit-sito-lingua',a.dataset.l); }catch(x){} });
+  if (l!=='it' && ['en','es','fr'].indexOf(l)>=0) location.replace(l+'/'); } catch(e){} })();
 </script></head>
 <body>
 <header class="top"><div class="wrap">
@@ -139,5 +138,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a
   if(!so){ b.href='#scarica'; return; }
   b.href=b.dataset[so]; b.querySelector('span').textContent=b.dataset['t'+so];
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a'); if(a) try{ localStorage.setItem('edoedit-sito-lingua',a.dataset.l); }catch(x){} });
+try { if (localStorage.getItem('edoedit-sito-lingua') === null) localStorage.setItem('edoedit-sito-lingua', document.documentElement.lang); } catch(e){}
 </script>
 </body></html>

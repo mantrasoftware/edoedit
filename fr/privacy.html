@@ -91,4 +91,8 @@ table.g-keys td { padding:4px 14px 4px 0; }
   <a href="../fr/licenza.html">Licence</a><a href="../fr/privacy.html">Confidentialité</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
 </div></footer>
 
+<script>
+document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a'); if(a) try{ localStorage.setItem('edoedit-sito-lingua',a.dataset.l); }catch(x){} });
+try { if (localStorage.getItem('edoedit-sito-lingua') === null) localStorage.setItem('edoedit-sito-lingua', document.documentElement.lang); } catch(e){}
+</script>
 </body></html>

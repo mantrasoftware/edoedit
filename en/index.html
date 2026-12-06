@@ -136,4 +136,8 @@ table.g-keys td { padding:4px 14px 4px 0; }
   b.href=b.dataset[so]; b.querySelector('span').textContent=b.dataset['t'+so];
 })();
 </script>
+<script>
+document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a'); if(a) try{ localStorage.setItem('edoedit-sito-lingua',a.dataset.l); }catch(x){} });
+try { if (localStorage.getItem('edoedit-sito-lingua') === null) localStorage.setItem('edoedit-sito-lingua', document.documentElement.lang); } catch(e){}
+</script>
 </body></html>

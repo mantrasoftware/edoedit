@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida – EdoEdit</title><meta name="description" content="La stessa guida che trovi nel programma con il tasto F1.">
+<link rel="icon" href="img/icona.png"><link rel="alternate" hreflang="it" href="https://mantrasoftware.github.io/edoedit/guida.html"><link rel="alternate" hreflang="en" href="https://mantrasoftware.github.io/edoedit/en/guida.html"><link rel="alternate" hreflang="es" href="https://mantrasoftware.github.io/edoedit/es/guida.html"><link rel="alternate" hreflang="fr" href="https://mantrasoftware.github.io/edoedit/fr/guida.html">
+<meta property="og:title" content="Guida – EdoEdit"><meta property="og:description" content="La stessa guida che trovi nel programma con il tasto F1."><meta property="og:image" content="https://mantrasoftware.github.io/edoedit/img/app-it.jpg">
+<style>
+:root { --carta:#faf7f0; --carta2:#f2ece0; --inchiostro:#1d1d1b; --tenue:#5b5850; --blu:#1f4e9c; --arancio:#d9772b; --verde:#2e6b3f; --bordo:#e2dccd; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blu); }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em; }
+h2 { font-size:clamp(26px,3vw,36px); }
+h3 { font-size:20px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(250,247,240,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--bordo); }
+header.top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--inchiostro); font:700 22px Georgia,serif; }
+.logo img { width:40px; height:40px; }
+.logo b { color:var(--blu); }
+nav.menu { display:flex; gap:18px; margin-left:auto; }
+nav.menu a { color:var(--inchiostro); text-decoration:none; font-size:15px; }
+nav.menu a:hover { color:var(--blu); }
+.lingue { display:flex; gap:6px; }
+.lingue a { font-size:13px; text-decoration:none; color:var(--tenue); padding:3px 7px; border-radius:6px; border:1px solid transparent; }
+.lingue a.att { color:var(--inchiostro); border-color:var(--bordo); background:#fff; }
+.hero { padding:56px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; }
+.hero p.lead { font-size:19px; color:var(--tenue); margin:0 0 24px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:10px; background:var(--blu); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:0; }
+.btn:hover { background:#173d7c; }
+.btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
+.btn.chiaro:hover { background:var(--carta2); }
+.sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
+.sotto a { color:var(--tenue); }
+.finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
+.finestra .barra { height:26px; background:#ece6d8; display:flex; gap:7px; align-items:center; padding:0 10px; }
+.finestra .barra i { width:11px; height:11px; border-radius:50%; background:#d6cfbf; display:block; }
+.finestra img { display:block; width:100%; height:auto; }
+section { padding:64px 0; }
+section.alt { background:var(--carta2); border-top:1px solid var(--bordo); border-bottom:1px solid var(--bordo); }
+.griglia { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px; }
+.carta { background:#fff; border:1px solid var(--bordo); border-radius:12px; padding:20px; }
+.carta h3 { font-size:18px; margin-bottom:.35em; }
+.carta p { margin:0; font-size:15px; color:var(--tenue); }
+.principi { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:24px; }
+.principi div { border-top:3px solid var(--arancio); padding-top:12px; }
+.principi p { margin:0; color:var(--tenue); }
+.figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+.scarica .carta { display:flex; flex-direction:column; gap:12px; }
+.scarica .carta p { flex:1; }
+.scarica .bottoni { display:flex; gap:8px; flex-wrap:wrap; }
+.nota { color:var(--tenue); font-size:15px; margin-top:18px; }
+footer { padding:36px 0 48px; color:var(--tenue); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; }
+footer a { color:var(--tenue); }
+.testo { max-width:780px; }
+.testo h2 { margin-top:1.6em; font-size:24px; }
+.testo h3 { margin-top:1.4em; }
+.testo p, .testo li { color:#2d2b27; }
+.guida { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0 60px; }
+.guida nav { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; font-size:14px; }
+.guida nav a { display:block; padding:4px 0; color:var(--tenue); text-decoration:none; }
+.guida nav a:hover { color:var(--blu); }
+.guida article section { padding:0 0 28px; border-bottom:1px solid var(--bordo); margin-bottom:28px; }
+.gb { display:inline-block; padding:0 6px; border:1px solid var(--bordo); border-radius:5px; background:#fff; font-size:.92em; white-space:nowrap; }
+kbd { font:13px ui-monospace,Consolas,monospace; padding:1px 5px; border:1px solid var(--bordo); border-bottom-width:2px; border-radius:4px; background:#fff; }
+.g-note { color:var(--tenue); font-size:15px; }
+table.g-keys td { padding:4px 14px 4px 0; }
+@media (max-width:900px) {
+  .hero .wrap, .figure2, .scarica, .principi { grid-template-columns:1fr; }
+  .griglia { grid-template-columns:1fr 1fr; }
+  nav.menu { display:none; }
+  .guida { grid-template-columns:1fr; } .guida nav { position:static; max-height:none; }
+}
+@media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="img/icona.png" alt=""><span>Edo<b>Edit</b></span></a>
+  <nav class="menu"><a href="index.html#cosa">Cosa fa</a><a href="index.html#scarica">Scarica</a><a href="guida.html">Guida</a><a href="licenza.html">Licenza</a></nav>
+  <div class="lingue"><a href="guida.html" data-l="it" hreflang="it" class=att>IT</a><a href="en/guida.html" data-l="en" hreflang="en">EN</a><a href="es/guida.html" data-l="es" hreflang="es">ES</a><a href="fr/guida.html" data-l="fr" hreflang="fr">FR</a></div>
+</div></header>
+<div class="wrap guida"><nav aria-label="Indice"><a href="#inizio">Come è fatto EdoEdit</a><a href="#pubblicazione">La tua pubblicazione</a><a href="#mese">Un numero, passo per passo</a><a href="#numero">Nuovo numero, apri e salva</a><a href="#testata">Testata, formato e colonne</a><a href="#articoli">Articoli e colonne</a><a href="#foto">Foto e loghi</a><a href="#elementi">Titoli, riquadri e forme</a><a href="#rubriche">Rubriche</a><a href="#tabelle">Tabelle</a><a href="#link">Link a siti ed email</a><a href="#spostare">Spostare elementi e pagine</a><a href="#incolla">Copia, taglia e incolla</a><a href="#redazione">Il menu Redazione</a><a href="#collegamento">Collegamento: con Google o senza cloud</a><a href="#arrivo">Articoli in arrivo</a><a href="#traduci">Tradurre un testo</a><a href="#chiedi">Chiedere un articolo</a><a href="#telefono">La redazione dal telefono</a><a href="#rubrica">La Rubrica</a><a href="#rimandati">Rimandare al prossimo numero</a><a href="#verifica">Verifica (EdoCorrector)</a><a href="#bozze">Bozze al correttore (EdoReviser)</a><a href="#stili">Stili, sillabazione e righe allineate</a><a href="#lingue">Lingue</a><a href="#pdf">Anteprima e PDF</a><a href="#stampa">Stampare</a><a href="#spedisci">Spedire il numero ai lettori</a><a href="#cassaforte">Cassaforte e versioni precedenti</a><a href="#aggiorna">Aggiornamenti</a><a href="#tasti">Scorciatoie da tastiera</a><a href="#problemi">Se qualcosa non va</a></nav><article class="testo"><section id="inizio"><h2>Come è fatto EdoEdit</h2>
+      <p>Lo schermo ha quattro parti:</p>
+      <ul><li><b>In alto</b>: <span class="gb">Nuovo ▾</span> (numero o pubblicazione), Apri, Salva, Incolla, Annulla, e a destra <span class="gb">Verifica</span>, <span class="gb">Redazione ▾</span>, <span class="gb">Anteprima e PDF</span>, <span class="gb">Stampa</span>, <span class="gb">Pubblica</span>, <span class="gb">Spedisci</span> e questo <span class="gb">?</span>.</li>
+      <li><b>A sinistra</b>: gli elementi da mettere nella pagina (articolo, titolo, immagine, riquadro, rubriche, forme, loghi, separatore), le pagine e le impostazioni della pubblicazione.</li>
+      <li><b>Al centro</b>: le pagine del numero. Lo zoom è in basso a destra.</li>
+      <li><b>A destra</b>: le opzioni di quello che hai selezionato. Con niente selezionato: le pagine, la cartella dei numeri, la cassaforte, la pubblicazione su cui lavori e la lingua del programma.</li></ul>
+      <p>Un clic seleziona un elemento; il <b>doppio clic</b> serve per scriverci dentro. <kbd>Esc</kbd> annulla quello che stai facendo, <kbd>Ctrl+Z</kbd> torna indietro.</p>
+      <p>EdoEdit conserva da solo il lavoro due secondi dopo ogni modifica: se chiudi per sbaglio, riparte da dove eri.</p></section><section id="pubblicazione"><h2>La tua pubblicazione</h2>
+      <ul><li>La prima volta EdoEdit chiede che cosa fai: <span class="gb">+ Crea una nuova pubblicazione</span>, <span class="gb">Apri un numero salvato…</span> oppure <span class="gb">Prova con il numero di esempio</span> (per provare senza toccare niente).</li>
+      <li><b>Crea la tua pubblicazione</b>: pochi passi, ognuno con un valore già pronto. Il nome, chi la pubblica, quanto spesso esce e come si chiama un'uscita (mese, bimestre, stagione, oppure un nome libero come “Numero speciale di Natale”), la numerazione (di seguito o da 1 ogni anno), le pagine, il formato, le colonne, la testata e il carattere. Accanto si vede la prima pagina come sarà.</li>
+      <li>Tutto si cambia anche dopo, a sinistra in <span class="gb">La tua pubblicazione</span>: nome, uscite, stampa a fascicolo, <b>gruppi della rubrica</b> (i nomi li scegli tu, e per ognuno se riceve il numero, se corregge le bozze, se scrive gli articoli), collegamento e lingua. Le modifiche valgono per i numeri nuovi; quelli già fatti si riaprono com'erano.</li>
+      <li><b>A fascicolo</b> (fogli piegati a metà) le pagine devono essere un multiplo di 4: Verifica lo controlla. Senza fascicolo, qualsiasi numero di pagine va bene.</li>
+      <li><b>Più pubblicazioni sullo stesso computer</b>: <span class="gb">Nuovo ▾</span> › <span class="gb">Nuova pubblicazione</span>. Ognuna ha la sua rubrica, il suo collegamento e le sue impostazioni. Per passare da una all'altra: a destra (con niente selezionato) <span class="gb">Pubblicazione</span> › <span class="gb">Cambia…</span>; all'avvio EdoEdit chiede con quale lavori.</li></ul>
+      </section><section id="mese"><h2>Un numero, passo per passo</h2>
+      <ol class="g-steps">
+        <li><b>Nuovo numero</b> (in alto): prepara il numero dopo, con la stessa testata e le pagine vuote. <a href="#numero">Come →</a></li>
+        <li><b>Chiedi gli articoli</b> ai collaboratori, anche dal telefono. </li>
+        <li><b>In arrivo</b>: gli articoli arrivano già pronti; <span class="gb">Metti nella pagina</span>. </li>
+        <li><b>Impagina</b>: articoli, foto, titoli, rubriche, tabelle. <a href="#articoli">Articoli →</a> · <a href="#foto">Foto →</a></li>
+        <li><b>Verifica</b>: refusi, testo in eccesso, righe isolate, foto sgranate. </li>
+        <li><b>Bozze</b> al correttore e poi <span class="gb">Applica le correzioni scelte</span>. </li>
+        <li><b>PDF per la tipografia</b> e, se serve, <span class="gb">Stampa</span> di prova. </li>
+        <li><b>Spedisci</b> ai lettori della Rubrica. </li>
+      </ol>
+      <p class="g-note">I passi 2, 3 e 8 usano il collegamento con Google; senza cloud li fai con la tua posta. <a href="#collegamento">Collegamento →</a></p>
+      <p class="g-note">Gli articoli che non entrano li puoi <b>rimandare al prossimo numero</b>. <a href="#rimandati">Come →</a></p></section><section id="numero"><h2>Nuovo numero, apri e salva</h2>
+      <ul><li><span class="gb">Nuovo ▾</span> › <span class="gb">Nuovo numero</span>: prepara il numero successivo (numero e uscita avanzano da soli, come hai scelto in La tua pubblicazione) con la stessa testata, gli stessi stili e lo stesso numero di pagine, vuote. Si può tenere l'ultima pagina con le rubriche.</li>
+      <li>Numero, uscita e anno si correggono a sinistra in <span class="gb">Numero e mese</span>; la testata in <span class="gb">Testata</span>.</li>
+      <li><span class="gb">Salva</span> (<kbd>Ctrl+S</kbd>): la prima volta chiede nome e cartella, poi sovrascrive senza domande. <span class="gb">Salva come…</span> (<kbd>Ctrl+Maiusc+S</kbd>) fa una copia con un altro nome.</li>
+      <li>La cartella dei numeri si cambia a destra (con niente selezionato): <span class="gb">Cambia…</span>. Salva, Apri e i PDF partono da lì.</li>
+      <li>Quando chiudi con modifiche non salvate, EdoEdit chiede <span class="gb">Salva e chiudi</span>, <span class="gb">Chiudi senza salvare</span> o <span class="gb">Annulla</span>.</li>
+      <li>In più EdoEdit fa da solo le copie nella <b>cassaforte</b>. <a href="#cassaforte">Cassaforte →</a></li></ul></section><section id="testata"><h2>Testata, formato e colonne</h2>
+      <ul><li>A sinistra <span class="gb">Testata</span>: le due parti del nome con i loro colori, la grandezza, il sottotitolo, i loghi e l'intestazione delle pagine interne. L'<b>anteprima</b> accanto mostra subito l'effetto di ogni modifica.</li>
+      <li>Nella stessa finestra, <span class="gb">Formato e colonne</span>: A4, A5, A3 o Letter, e da 1 a 5 colonne per pagina. Cambiando formato o colonne EdoEdit adatta articoli, foto e riquadri; poi conviene controllare con Verifica.</li>
+      <li><b>Una pagina con colonne diverse</b> (per esempio la copertina a 4 e l'ultima a 2): a sinistra <span class="gb">Colonne</span>, poi per ogni pagina il numero di colonne, oppure “come le altre”.</li></ul>
+       </section><section id="articoli"><h2>Articoli e colonne</h2>
+      <ul><li>A sinistra <span class="gb">Articolo</span>: incolli il testo (<kbd>Ctrl+V</kbd>), scegli quante colonne e fai clic sulla pagina dove comincia. Compare la <b>sagoma</b> tratteggiata da posare.</li>
+      <li>Se il testo non entra compare l'etichetta rossa <span class="gb">Continua ▸</span>: un clic e prosegue nella colonna dopo o in un'altra pagina (scegli tu quale). Su pagine non vicine EdoEdit scrive da solo “segue a pag.” e “continua da pag.”.</li>
+      <li><b>Doppio clic</b> su una colonna: si apre il testo dell'articolo da modificare. La finestra si chiude da sola (con il testo salvato) quando fai clic su un altro elemento o sulla pagina vuota.</li>
+      <li><b>Fondo e bordo dell'articolo</b>: selezionando una colonna, a destra scegli il colore del fondo, il bordo (sottile, medio, spesso, con il suo colore) e gli angoli arrotondati.</li>
+      <li>Per trasformare una riga in sottotitolo: cursore sulla riga, poi <span class="gb">Sottotitolo nel testo</span>. Nella stessa barra ci sono anche <span class="gb">🔗 Link</span> e <span class="gb">▦ Tabella</span>. <a href="#link">Link →</a> · <a href="#tabelle">Tabelle →</a></li>
+      <li>Selezionando una colonna, a destra: continua, collega, togli la colonna, elimina tutto l'articolo (o rimandalo).</li></ul></section><section id="foto"><h2>Foto e loghi</h2>
+      <ul><li>Incolla la foto con <kbd>Ctrl+V</kbd> oppure trascinala dal computer sulla pagina.</li>
+      <li>Clic sulla foto: a destra zoom, posizione, luce, contrasto, didascalia, bordo.</li>
+      <li><b>Foto storta?</b> <span class="gb">Raddrizza</span> la gira di pochi gradi (la foto si ingrandisce quel tanto che serve per non lasciare angoli vuoti). Foto girata di lato: <span class="gb">↺ 90°</span> o <span class="gb">↻ 90°</span>.</li>
+      <li><span class="gb">Il testo gira intorno</span>: le righe le lasciano spazio, sia negli articoli sia nei riquadri. Toglilo se la foto deve stare sopra.</li>
+      <li>Si possono inserire anche le immagini TIFF.</li>
+      <li><span class="gb">Loghi</span> (a sinistra): una libreria che resta sul computer per tutti i numeri. Una foto si aggiunge con <span class="gb">Aggiungi alla libreria dei loghi</span>.</li>
+      <li>“Foto con poca risoluzione” in Verifica vuol dire che in stampa sembrerebbe sgranata: rimpiccioliscila o chiedi l'originale.</li></ul></section><section id="elementi"><h2>Titoli, riquadri e forme</h2>
+      <ul><li><b>Titolo</b> e <b>Riquadro</b>: doppio clic e scrivi direttamente sulla pagina.</li>
+      <li><b>Forme</b>: rettangolo, arrotondato, cerchio; libere dalle colonne, ci si può scrivere dentro.</li>
+      <li><b>Separatore</b>: riga orizzontale tra due articoli, o verticale tra due colonne.</li>
+      <li><b>La barra del testo</b> (sotto i pulsanti) si accende scrivendo: evidenzi le parole e cambi carattere, dimensione, grassetto, sottolineato, colore, allineamento; <span class="gb">🔗</span> mette un link e <span class="gb">▦</span> una tabella. <span class="gb">Fatto</span> o <kbd>Esc</kbd> per finire.</li>
+      <li>Riquadri e rubriche: fondo di qualsiasi colore, colore e spessore del bordo.</li>
+      <li>Le <b>rubriche</b> (auguri, collaboratori, bacheca e quelle che crei tu) hanno una sezione tutta loro. <a href="#rubriche">Rubriche →</a></li></ul></section><section id="rubriche"><h2>Rubriche</h2>
+      <ul><li>A sinistra <span class="gb">Rubriche ▾</span>: <i>Auguri</i> (i compleanni dell'uscita, anche incollando un elenco come “Paolo Rossi 12”), <i>Collaboratori</i> (in ordine alfabetico), <i>Bacheca</i> (avvisi con foto) e le rubriche che crei tu. Scegli e fai clic sulla colonna dove metterla.</li>
+      <li><b>Doppio clic</b> su una rubrica (o a destra <span class="gb">Modifica le voci…</span>): una tabella con una riga per voce; <span class="gb">+ Aggiungi una voce</span> o <span class="gb">Aggiungi da un elenco…</span> per incollarne tante insieme. Le voci si mettono in ordine da sole (per data, per giorno o in ordine alfabetico) oppure come le scrivi tu, con ↑ ↓.</li>
+      <li><span class="gb">Nuova rubrica…</span>: dai un nome, parti da una rubrica pronta (per esempio <i>Nascite</i>, <i>Lauree</i>, <i>Matrimoni</i>) o da una vuota, e scegli:
+        <ul><li>la <b>disposizione</b>: Elenco (una voce per riga), In riga (nomi uno dopo l'altro), Schede (griglia con foto);</li>
+        <li>i <b>campi</b> di ogni voce: nome, cognome, giorno, data, luogo, foto, titolo, testo breve;</li>
+        <li>l'<b>ordine</b>, i colori e cosa succede al numero dopo: la rubrica si <b>svuota</b> (voci nuove ogni volta) o <b>resta</b> (da aggiornare).</li></ul>
+        L'anteprima accanto mostra la rubrica con due voci di prova. La nuova rubrica compare nel menu <span class="gb">Rubriche ▾</span>.</li>
+      <li>Ogni rubrica nella pagina tiene la sua copia del modello: <span class="gb">Modifica il modello di questa rubrica…</span> cambia solo quella. <span class="gb">Le tue rubriche…</span> modifica o elimina i modelli; i numeri già fatti non cambiano.</li></ul></section><section id="tabelle"><h2>Tabelle</h2>
+      <ul><li>Nella finestra dell'articolo <span class="gb">▦ Tabella</span>, oppure scrivendo in un riquadro <span class="gb">▦</span> nella barra del testo: scegli righe, colonne, prima riga di intestazione e bordi, poi <span class="gb">Inserisci</span>.</li>
+      <li>Una tabella copiata da Excel, Word o un'email e incollata in un articolo resta una tabella.</li>
+      <li>Con il cursore dentro la tabella compare la sua barra: <span class="gb">+ Riga sopra</span>, <span class="gb">+ Riga sotto</span>, <span class="gb">+ Col. a sinistra</span>, <span class="gb">+ Col. a destra</span>, <span class="gb">− Riga</span>, <span class="gb">− Colonna</span>, <span class="gb">Unisci →</span>, <span class="gb">Unisci ↓</span>, <span class="gb">Dividi</span>, il colore della cella, l'intestazione, i bordi e <span class="gb">🗑 Togli la tabella</span>.</li>
+      <li>In un articolo una tabella lunga continua nella colonna dopo, divisa tra due righe, e ripete l'intestazione in cima.</li>
+      <li>Al massimo 10 colonne.</li></ul></section><section id="link"><h2>Link a siti ed email</h2>
+      <ul><li>Evidenzia le parole e premi <span class="gb">🔗 Link</span> (nella finestra dell'articolo) o <span class="gb">🔗</span> (nella barra del testo): scrivi l'indirizzo di un sito (www…) o un'email. Il testo da mostrare si può cambiare; vuoto, si vede l'indirizzo.</li>
+      <li>Per cambiarlo o toglierlo: cursore sul link, <span class="gb">🔗</span> e <span class="gb">Togli il link</span>.</li>
+      <li>I link restano anche quando incolli un testo da un'email o da una pagina web.</li>
+      <li>Nel <b>PDF leggero</b> e nelle email il link si apre con un clic; nel <b>PDF per la tipografia</b> e sulla carta resta testo normale.</li></ul></section><section id="spostare"><h2>Spostare elementi e pagine</h2>
+      <ul><li>Trascina un elemento, anche su un'altra pagina. Oppure a destra <span class="gb">Sposta in un’altra pagina</span>: verde = c'è posto, arancione = si sovrapporrebbe.</li>
+      <li>Più elementi insieme: <kbd>Maiusc</kbd>+clic su ognuno, o trascina un rettangolo sulla pagina vuota.</li>
+      <li>Le <b>maniglie blu</b> allargano e allungano; si vedono e si afferrano anche quando l'elemento è coperto da un altro. <span class="gb">Libero dalle colonne</span> permette di spostarsi al millimetro.</li>
+      <li><b>Il tavolo</b> (la colonna accanto alle pagine): trascina lì un elemento, o a destra <span class="gb">Appoggia sul tavolo</span>, per tenerlo da parte finché non sai dove metterlo. Per rimetterlo trascina la miniatura su una pagina (o clic sulla miniatura e poi sulla pagina). Una colonna di un articolo sul tavolo esce dall'articolo e il testo passa nelle altre. Quello che è sul tavolo <b>non va nel PDF né in stampa</b>: prima del PDF EdoEdit avvisa.</li>
+      <li><span class="gb">Primo piano</span> / <span class="gb">Secondo piano</span>: cosa sta davanti, per tutti gli elementi (articoli, immagini, titoli, riquadri, forme). Un elemento messo in secondo piano sotto un articolo fa da sfondo: il testo gli passa sopra invece di girargli intorno; <span class="gb">Primo piano</span> lo rimette com'era.</li>
+      <li>Pagine: <span class="gb">+4 pagine</span>, <span class="gb">−4 pagine</span> e <span class="gb">Sposta pagine</span> per cambiarne l'ordine trascinando le miniature. </li></ul></section><section id="incolla"><h2>Copia, taglia e incolla</h2>
+      <ul><li>Selezioni uno o più elementi: <span class="gb">Copia</span> (<kbd>Ctrl+C</kbd>) o <span class="gb">Taglia</span> (<kbd>Ctrl+X</kbd>).</li>
+      <li><span class="gb">Incolla</span> (<kbd>Ctrl+V</kbd>): compare la sagoma; fai clic dove metterla, anche su un'altra pagina. <kbd>Esc</kbd> annulla.</li>
+      <li>Testo copiato da un'email con un riquadro, una forma, un titolo o la bacheca selezionati: EdoEdit chiede se metterlo lì dentro o farne un articolo nuovo.</li>
+      <li>Mentre scrivi dentro un riquadro, Incolla mette il testo dove c'è il cursore.</li></ul></section><section id="redazione"><h2>Il menu Redazione</h2>
+      <p><span class="gb">Redazione ▾</span> in alto raccoglie il lavoro con le persone: <span class="gb">In arrivo</span>, <span class="gb">Chiedi un articolo</span>, <span class="gb">Bozze</span>, <span class="gb">Rubrica</span>, <span class="gb">Rimandati</span> e <span class="gb">Collega il telefono</span>.</p>
+      <p>Il <b>numerino rosso</b> sul pulsante somma gli articoli arrivati e le correzioni da applicare.</p>
+      <p>Articoli in arrivo, richieste, bozze nel browser, spedizione e telefono passano dall'account Google della pubblicazione: le email partono da lì e lì arrivano articoli e correzioni. <a href="#collegamento">Collegamento →</a></p></section><section id="collegamento"><h2>Collegamento: con Google o senza cloud</h2>
+      <p>EdoEdit può lavorare <b>senza cloud</b>, solo su questo computer, oppure <b>con Google</b>, con un account Google della pubblicazione (gratis; va bene anche un account nuovo, solo per questo). Si sceglie in <span class="gb">La tua pubblicazione</span> › <span class="gb">Collegamento</span> › <span class="gb">Cambia…</span>, e si cambia quando vuoi.</p>
+      <ul><li><b>Senza cloud</b>: impagini, controlli, crei i PDF e stampi. Le bozze al correttore vanno come file da allegare a un'email. Per spedire, EdoEdit crea il PDF leggero e ti copia gli indirizzi di chi riceve il numero, da incollare nel campo <b>Ccn</b> della tua email.</li>
+      <li><b>Con Google</b>: modulo per gli autori, richieste di articoli, bozze da correggere nel browser, spedizione ai lettori, PDF alla tipografia, redazione dal telefono e traduzioni.</li></ul>
+      <p>Per collegare Google la finestra <span class="gb">Collegamento</span> guida cinque passi:</p>
+      <ol class="g-steps"><li><span class="gb">Apri script.google.com</span> con l'account della pubblicazione: si apre un progetto vuoto.</li>
+      <li><span class="gb">Copia lo script</span> (ha già dentro il nome della pubblicazione), cancella quello che c'è nel progetto e incolla; salva con il dischetto.</li>
+      <li>Scegli la funzione <b>configura</b> e premi <b>Esegui</b>; concedi i permessi (Google dice “non sicuro” solo perché lo script è tuo). Nel registro c'è la <b>chiave</b>.</li>
+      <li><b>Esegui il deployment</b> › <b>Nuovo deployment</b> › <b>App web</b>, “Esegui come: Me”, “Chi ha accesso: Chiunque”: copia l'URL che finisce con <code>/exec</code>.</li>
+      <li>Incolla URL e chiave in EdoEdit e <span class="gb">Salva</span>: EdoEdit prova subito il collegamento.</li></ol>
+      <p class="g-note">Quando una nuova versione di EdoEdit cambia lo script, ricopialo e pubblicalo con <b>Gestisci deployment</b> › matita › <b>Nuova versione</b>: indirizzo e chiave restano gli stessi.</p></section><section id="arrivo"><h2>Articoli in arrivo</h2>
+      <ul><li>Gli autori scrivono in un <b>modulo</b> dal telefono o dal computer, senza account e senza password; le foto le rimpicciolisce il modulo.</li>
+      <li>In <span class="gb">In arrivo</span>: titolo, autore, note e testo. Scegli le colonne e <span class="gb">Metti nella pagina ▸</span>: arrivano titolo, sottotitolo, firma e foto con didascalia.</li>
+      <li><span class="gb">Link del modulo</span> copia l'indirizzo da mandare per email o WhatsApp a chi vuole scrivere spontaneamente.</li>
+      <li><span class="gb">Segna come impaginato</span> toglie un articolo dall'elenco dei nuovi.</li>
+      <li>Senza cloud: gli articoli che ricevi per email li incolli con <span class="gb">Articolo</span>.</li></ul>
+      </section><section id="traduci"><h2>Tradurre un testo</h2>
+      <ul><li>Nella finestra dell'articolo, <span class="gb">🌐 Traduci</span>: traduce nella lingua dei testi il <b>testo selezionato</b>, oppure <b>tutto l'articolo con il suo titolo e sottotitolo</b> se non hai selezionato niente. Puoi anche cancellare l'originale e incollare un altro testo.</li>
+      <li>Originale e traduzione sono affiancati: correggi la traduzione se serve, poi <span class="gb">Sostituisci</span> o <span class="gb">Aggiungi in fondo</span>. Grassetti, paragrafi e firma restano.</li>
+      <li>Negli <span class="gb">Articoli in arrivo</span>, <span class="gb">🌐 Traduci</span> traduce titolo, sottotitolo, testo e didascalie; <span class="gb">Mostra l’originale</span> torna indietro. <span class="gb">Metti nella pagina ▸</span> usa la versione che vedi.</li>
+      <li>La lingua di partenza la riconosce Google Traduttore, attraverso lo script collegato a EdoEdit: non costa niente, ma serve il collegamento con Google. Rileggi sempre nomi, cariche e termini propri della tua associazione o scuola.</li></ul></section><section id="chiedi"><h2>Chiedere un articolo</h2>
+      <ul><li><span class="gb">Chiedi un articolo</span>: scegli uno o più collaboratori dalla Rubrica (o <span class="gb">+ Nuovo collaboratore</span>), l'argomento, la data, un messaggio.</li>
+      <li>Ognuno riceve un'email con il pulsante <b>“Scrivi il tuo articolo”</b>: il modulo si apre con il suo nome e l'argomento già scritti.</li>
+      <li><span class="gb">Richieste</span>: chi l'ha già mandato, chi è in attesa, chi è in ritardo. <span class="gb">Manda un promemoria</span>, <span class="gb">Segna come arrivato</span> (se è arrivato per altre vie) o <span class="gb">Togli dall’elenco</span>.</li>
+      <li>Si può fare tutto anche dal telefono. <a href="#telefono">Collega il telefono →</a></li></ul>
+       </section><section id="telefono"><h2>La redazione dal telefono</h2>
+      <ol class="g-steps"><li><span class="gb">Redazione ▾</span> › <span class="gb">Collega il telefono</span>: scegli un PIN di 4–8 cifre e <span class="gb">Crea il QR code</span>.</li>
+      <li>Sul telefono apri la fotocamera, inquadra il QR code e tocca il link (oppure fatti mandare il link per email).</li>
+      <li>La prima volta chiede il PIN. Poi in Chrome: menu ⋮ › <b>Aggiungi a schermata Home</b>.</li></ol>
+      <p>Dal telefono: chiedere articoli, vedere le richieste, mandare promemoria o togliere una richiesta (si tocca due volte per confermare). Funziona anche con il computer spento.</p>
+      <p class="g-note">Telefono perso? <span class="gb">Scollega il telefono</span>: link e PIN smettono subito di funzionare.</p>
+      </section><section id="rubrica"><h2>La Rubrica</h2>
+      <ul><li>Tutti gli indirizzi, divisi nei <b>gruppi</b> della pubblicazione (per esempio Soci, Lettori, Collaboratori, Correttori). Una persona può stare in più gruppi: clic sulle etichette colorate.</li>
+      <li>I gruppi si creano, si rinominano e si ordinano in <span class="gb">La tua pubblicazione</span>: per ognuno scegli se <b>riceve il numero</b>, se <b>corregge le bozze</b>, se <b>scrive gli articoli</b>. La spedizione segue l'ordine dei gruppi.</li>
+      <li><span class="gb">Importa da Google, Excel o vCard…</span>: va bene il file esportato da Google Contatti così com'è; si può prendere solo un'etichetta. <span class="gb">Incolla un elenco…</span> accetta anche due colonne copiate da Excel.</li>
+      <li>Nome ed email si correggono scrivendoci sopra; ✕ toglie il contatto. <span class="gb">Esporta</span> crea un file per Excel.</li>
+      <li>Con il collegamento con Google, una copia va da sola sul Drive della pubblicazione (la usa anche il telefono).</li></ul>
+      </section><section id="rimandati"><h2>Rimandare al prossimo numero</h2>
+      <ul><li>Quando elimini un articolo, un riquadro o una foto, EdoEdit chiede: <span class="gb">Elimina</span> oppure <span class="gb">Rimanda al prossimo numero</span>.</li>
+      <li>Li ritrovi in <span class="gb">Redazione ▾</span> › <span class="gb">Rimandati</span>, ognuno con l'anteprima di com'era nella pagina (clic per ingrandirla). <span class="gb">Metti nella pagina ▸</span> e clic dove deve andare: tornano testo, titolo e foto com'erano.</li></ul>
+      </section><section id="verifica"><h2>Verifica (EdoCorrector)</h2>
+      <ul><li><span class="gb">Verifica</span> controlla tutto il numero, senza internet, nella lingua dei testi: accenti sbagliati (perchè, pò, qual'è), parole ripetute, spazi, giorni della settimana che non tornano con la data, testo in eccesso, righe isolate, foto sgranate, elementi oltre il margine, righe non allineate tra le colonne.</li>
+      <li>Avvisa anche se un <b>carattere</b> usato nel numero non è installato su questo computer, e, con la stampa a fascicolo, se le pagine non sono un multiplo di 4.</li>
+      <li>Il testo in eccesso si controlla anche in riquadri, forme, titoli e rubriche: sulla pagina compare l'etichetta rossa, e <span class="gb">Allarga ▸</span> rimette l'altezza automatica.</li>
+      <li>Rosso = da correggere, giallo = da controllare, blu = consiglio. Clic su un'osservazione: EdoEdit va al punto e lo evidenzia.</li>
+      <li><span class="gb">Correggi</span> sistema quel punto; le <b>correzioni rapide</b> mostrano prima tutti i punti del numero con il prima e il dopo.</li>
+      <li><span class="gb">Ignora</span> toglie un'osservazione che va bene così. <span class="gb">Controllo di precisione</span> aggiunge le righe con spazi troppo larghi.</li>
+      <li>Conviene farla prima delle bozze e prima del PDF. Non sostituisce il correttore: lo aiuta.</li></ul>
+      </section><section id="bozze"><h2>Bozze al correttore (EdoReviser)</h2>
+      <ul><li><span class="gb">Bozze</span>: scegli il correttore e <span class="gb">Invia le bozze</span>. Riceve un'email con <span class="gb">Apri le bozze</span> e corregge nel browser, accanto alla pagina impaginata, senza installare niente. Negli articoli può anche mettere parole in grassetto o in corsivo (G e C).</li>
+      <li>Quando ha finito, sul pulsante compare un numero rosso. <span class="gb">Rivedi e applica</span>: per ogni testo il tolto (barrato rosso), l'aggiunto (verde) e le note.</li>
+      <li>Finché il correttore non ha finito, <span class="gb">Vedi le correzioni fatte finora</span> serve solo a guardare: applicarle chiuderebbe le bozze e le sue correzioni successive non arriverebbero.</li>
+      <li><span class="gb">Applica le correzioni scelte</span>: il testo si reimpagina; <kbd>Ctrl+Z</kbd> le annulla tutte in un colpo. Prima EdoEdit mette da parte una copia nella cassaforte.</li>
+      <li>Correzioni arrivate dopo averle già applicate: <span class="gb">Cerca correzioni arrivate dopo</span> confronta con il testo di adesso e propone solo quello che manca. Se il correttore ti manda un file .edorev, <span class="gb">Apri un file di correzioni</span> fa lo stesso.</li>
+      <li>Senza internet o senza cloud: <span class="gb">Crea il file delle bozze</span> da allegare a un'email. Il correttore lo apre nel browser e ti rimanda il file .edorev.</li></ul>
+      </section><section id="stili"><h2>Stili, sillabazione e righe allineate</h2>
+      <ul><li>A sinistra <span class="gb">Stili</span>: il <b>carattere</b> del testo, dei titoli e della testata, poi dimensione e colore del testo, dei titoli, dei sottotitoli, delle didascalie…; rientro e spazio tra i paragrafi. Cambiando carattere le righe vanno a capo in punti diversi: controlla con Verifica.</li>
+      <li><b>Sillabazione</b>: va a capo dividendo le parole (pub-bli-ca-zio-ne) e le righe giustificate restano regolari. Segue la lingua dei testi; si spegne in Stili.</li>
+      <li><b>Righe allineate tra le colonne</b> (griglia): ogni riga cade alla stessa altezza in tutte le colonne; sottotitoli e spazi occupano righe intere. Si accende in Stili o da Verifica con <span class="gb">Allinea le righe</span>.</li></ul>
+      </section><section id="lingue"><h2>Lingue</h2>
+      <ul><li><b>Lingua del programma</b> (pulsanti, finestre, guida): a destra con niente selezionato, oppure in <span class="gb">La tua pubblicazione</span>. EdoEdit si riapre nella lingua scelta.</li>
+      <li><b>Lingua dei testi</b> del numero (italiano, inglese, spagnolo, francese): in <span class="gb">Stili</span>. Serve per andare a capo nel modo giusto e per i controlli di Verifica; può essere diversa da quella del programma.</li>
+      <li>Le pagine per autori e correttori e le email della pubblicazione usano la lingua del programma.</li></ul></section><section id="pdf"><h2>Anteprima e PDF</h2>
+      <ul><li><span class="gb">Anteprima e PDF</span> mostra il numero come uscirà stampato, a pagine affiancate o una alla volta.</li>
+      <li><span class="gb">PDF per la tipografia</span>: pagine nel formato del numero, in ordine, foto fino a 300 dpi (quanto serve alla stampa).</li>
+      <li><span class="gb">PDF leggero</span>: foto fino a 150 dpi e link cliccabili, per email e WhatsApp.</li>
+      <li><b>Trasparenza nel PDF</b> (immagini PNG, nel pannello dell'immagine): <span class="gb">Automatica</span> la tiene se sotto c'è qualcosa di colorato, altrimenti mette il bianco (PDF più leggero); <span class="gb">Tieni sempre</span> / <span class="gb">Togli</span> la decidono a mano.</li>
+      <li><b>Peso del PDF</b>: in basso a destra EdoEdit dice quanto peseranno i due PDF mentre impagini (verde leggero, arancione pesante, rosso troppo). Facendo clic si vedono le foto che pesano di più e si può scegliere una qualità più bassa se serve. Le foto entrano nel PDF già alla misura giusta, con luminosità e contrasto già applicati.</li>
+      <li>Prima di creare il PDF EdoEdit avvisa se c'è testo in eccesso o una pagina vuota.</li>
+      <li><span class="gb">Manda alla tipografia…</span> (nell'anteprima, con il collegamento con Google): il PDF per la stampa parte per email dall'account della pubblicazione, con un messaggio già scritto (numero, pagine, copie). L'indirizzo della tipografia si scrive una volta sola. Di solito parte un <b>link</b> per scaricarlo (il PDF per la stampa è pesante); l'allegato solo se lo scegli e sta sotto i 20 MB.</li>
+      <li>Rimandi lo stesso numero dopo una correzione? La finestra lo dice: il PDF sul Drive viene sostituito (stesso link, nessun doppione) e l'email chiede alla tipografia di stampare solo la versione corretta.</li></ul>
+       </section><section id="stampa"><h2>Stampare</h2>
+      <ul><li><span class="gb">Stampa</span> in alto (o <kbd>Ctrl+P</kbd>, o dall'anteprima): una pagina per foglio, in ordine, senza guide.</li>
+      <li>Nella finestra della stampante scegli la stampante, le copie, quali pagine (per esempio 1-4) e, se si può, fronte e retro.</li>
+      <li>Sugli schermi stretti il pulsante mostra solo l'icona della stampante.</li></ul>
+      </section><section id="spedisci"><h2>Spedire il numero ai lettori</h2>
+      <ul><li><b>Stato del numero</b>, in alto accanto al nome: “Non spedito”, “PDF pubblicato, non spedito”, “In spedizione”, “SPEDITO il …” e “tipografia ✓”. In rosso <b>“poi modificato”</b>: il PDF pubblicato è diverso dal numero aperto; un clic sul cartellino e <span class="gb">Ripubblica (senza email)</span>.</li>
+      <li><span class="gb">Pubblica</span>: mette il PDF sul Drive con il suo link <b>senza mandare email</b>. Aprilo dal link per controllarlo, poi <span class="gb">Spedisci ai lettori…</span> manda proprio quello. Se trovi un errore, correggi e ripubblica: il link resta lo stesso.</li>
+      <li><span class="gb">Spedisci</span>: i gruppi che ricevono il numero sono già spuntati. <b>Partono per primi i gruppi in cima all'elenco</b> (l'ordine si cambia in La tua pubblicazione).</li>
+      <li>Oggetto, messaggio (<code>{nome}</code> diventa il nome di ognuno) e firma; <b>link per scaricarlo</b> (proposto: email leggere) oppure PDF allegato. La scelta viene ricordata.</li>
+      <li><b>Posta inviata in ordine</b> (spuntato di solito): dopo ogni giro le copie delle email ai lettori vanno nel cestino di Gmail; restano l'elenco qui e la prova. Le conversazioni dove un lettore ha risposto restano.</li>
+      <li><b>Un solo PDF per numero</b>: la prima spedizione lo pubblica sul Drive, le altre usano <span class="gb">Quello già pubblicato</span>, con lo stesso link. Se trovi un errore, correggi e premi <span class="gb">Sostituiscilo (senza spedire)…</span>: il link resta lo stesso e porta alla versione corretta (chi l'ha ricevuto come allegato tiene la vecchia).</li>
+      <li>In cima c'è anche <span class="gb">Manda alla tipografia…</span>: il PDF per la stampa parte per la tipografia, con l'ultimo invio ricordato. <a href="#pdf">Come →</a></li>
+      <li>Prima <span class="gb">Manda una prova a me</span>, poi <span class="gb">Spedisci…</span>: un'email singola per persona, nessuno vede gli indirizzi degli altri.</li>
+      <li>Gmail permette circa 100 email al giorno: EdoEdit ne manda 90, gli altri partono da soli nei giorni dopo. Lo stato è in “Ultime spedizioni”.</li>
+      <li><b>Senza cloud</b>: <span class="gb">Crea il PDF leggero</span> e <span class="gb">Copia gli indirizzi</span>, poi spedisci tu dalla tua posta mettendo gli indirizzi in <b>Ccn</b>, così nessuno vede quelli degli altri.</li></ul>
+      </section><section id="cassaforte"><h2>Cassaforte e versioni precedenti</h2>
+      <ul><li>EdoEdit mette da solo una copia del numero nella <b>cassaforte</b>: ogni 10 minuti di lavoro, a ogni Salva, prima del PDF per la tipografia, prima delle correzioni e quando spedisci. Funziona anche senza internet.</li>
+      <li>A destra (con niente selezionato) <span class="gb">Versioni precedenti…</span>: le copie per giorno; <span class="gb">Apri</span> riapre una versione come copia, senza toccare il lavoro in corso.</li>
+      <li>Se scegli come cassaforte una cartella sincronizzata con Google Drive (o un servizio simile), diventa anche un backup in rete.</li></ul></section><section id="aggiorna"><h2>Aggiornamenti</h2>
+      <ul><li>Quando c'è una nuova versione, all'avvio EdoEdit propone <span class="gb">Aggiorna ora</span>.</li>
+      <li>Si può anche cercare a mano o installare da un file: a destra (con niente selezionato) <span class="gb">Cerca aggiornamenti</span> e <span class="gb">Aggiorna da un file…</span>.</li>
+      <li>Il lavoro non si perde: l'aggiornamento cambia solo il programma.</li></ul></section><section id="tasti"><h2>Scorciatoie da tastiera</h2>
+      <table class="g-keys">
+        <tr><td><kbd>Ctrl+S</kbd></td><td>Salva</td></tr><tr><td><kbd>Ctrl+Maiusc+S</kbd></td><td>Salva come…</td></tr>
+        <tr><td><kbd>Ctrl+O</kbd></td><td>Apri</td></tr>
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Annulla / Ripeti</td></tr>
+        <tr><td><kbd>Ctrl+C</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+V</kbd></td><td>Copia, taglia, incolla</td></tr>
+        <tr><td><kbd>Ctrl+P</kbd></td><td>Stampa</td></tr><tr><td><kbd>Canc</kbd></td><td>Elimina (o rimanda) l'elemento selezionato</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Annulla l'operazione in corso, chiude le finestre</td></tr>
+        <tr><td><kbd>F1</kbd></td><td>Apre questa guida</td></tr></table></section><section id="problemi"><h2>Se qualcosa non va</h2>
+      <ul><li><b>Etichetta rossa “Continua”</b>: il testo non entra. Continua l'articolo, accorcia il testo o allarga la colonna.</li>
+      <li><b>Le righe vanno a capo in modo diverso su un altro computer</b>: lì manca il carattere (Verifica lo dice). Fai il PDF sul computer dove il carattere c'è, o scegline un altro in Stili.</li>
+      <li><b>“Google non dà il permesso (errore 401)”</b>: nello script, il deployment deve avere “Chi ha accesso: Chiunque” e l'indirizzo deve finire con <code>/exec</code>.</li>
+      <li><b>“Lo script Google va aggiornato”</b>: ricopia lo script dalla finestra <span class="gb">Collegamento</span> e pubblica la “Nuova versione”. <a href="#collegamento">Collegamento →</a></li>
+      <li><b>Telefono: “Questo collegamento non vale più”</b>: è stato creato un nuovo QR code; inquadra quello nuovo.</li>
+      <li><b>Telefono: “Troppi PIN sbagliati”</b>: aspetta un quarto d'ora.</li>
+      <li><b>Hai sbagliato qualcosa</b>: <kbd>Ctrl+Z</kbd>, anche più volte; oppure una versione precedente dalla cassaforte.</li></ul>
+      <p>Per tutto il resto: annota cosa succede, meglio con una foto dello schermo, e scrivi all'assistenza di EdoEdit (Mantra Software House).</p></section></article></div>
+<footer><div class="wrap">
+  <span>EdoEdit è un programma gratuito di Stefano Sala. Assistenza: Mantra Software House.</span>
+  <a href="licenza.html">Licenza</a><a href="privacy.html">Privacy</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
+</div></footer>
+
+</body></html>

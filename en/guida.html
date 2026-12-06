@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide – EdoEdit</title><meta name="description" content="The same guide you find in the program with the F1 key.">
+<link rel="icon" href="../img/icona.png"><link rel="alternate" hreflang="it" href="https://mantrasoftware.github.io/edoedit/guida.html"><link rel="alternate" hreflang="en" href="https://mantrasoftware.github.io/edoedit/en/guida.html"><link rel="alternate" hreflang="es" href="https://mantrasoftware.github.io/edoedit/es/guida.html"><link rel="alternate" hreflang="fr" href="https://mantrasoftware.github.io/edoedit/fr/guida.html">
+<meta property="og:title" content="Guide – EdoEdit"><meta property="og:description" content="The same guide you find in the program with the F1 key."><meta property="og:image" content="https://mantrasoftware.github.io/edoedit/img/app-en.jpg">
+<style>
+:root { --carta:#faf7f0; --carta2:#f2ece0; --inchiostro:#1d1d1b; --tenue:#5b5850; --blu:#1f4e9c; --arancio:#d9772b; --verde:#2e6b3f; --bordo:#e2dccd; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blu); }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em; }
+h2 { font-size:clamp(26px,3vw,36px); }
+h3 { font-size:20px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(250,247,240,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--bordo); }
+header.top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--inchiostro); font:700 22px Georgia,serif; }
+.logo img { width:40px; height:40px; }
+.logo b { color:var(--blu); }
+nav.menu { display:flex; gap:18px; margin-left:auto; }
+nav.menu a { color:var(--inchiostro); text-decoration:none; font-size:15px; }
+nav.menu a:hover { color:var(--blu); }
+.lingue { display:flex; gap:6px; }
+.lingue a { font-size:13px; text-decoration:none; color:var(--tenue); padding:3px 7px; border-radius:6px; border:1px solid transparent; }
+.lingue a.att { color:var(--inchiostro); border-color:var(--bordo); background:#fff; }
+.hero { padding:56px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; }
+.hero p.lead { font-size:19px; color:var(--tenue); margin:0 0 24px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:10px; background:var(--blu); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:0; }
+.btn:hover { background:#173d7c; }
+.btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
+.btn.chiaro:hover { background:var(--carta2); }
+.sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
+.sotto a { color:var(--tenue); }
+.finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
+.finestra .barra { height:26px; background:#ece6d8; display:flex; gap:7px; align-items:center; padding:0 10px; }
+.finestra .barra i { width:11px; height:11px; border-radius:50%; background:#d6cfbf; display:block; }
+.finestra img { display:block; width:100%; height:auto; }
+section { padding:64px 0; }
+section.alt { background:var(--carta2); border-top:1px solid var(--bordo); border-bottom:1px solid var(--bordo); }
+.griglia { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px; }
+.carta { background:#fff; border:1px solid var(--bordo); border-radius:12px; padding:20px; }
+.carta h3 { font-size:18px; margin-bottom:.35em; }
+.carta p { margin:0; font-size:15px; color:var(--tenue); }
+.principi { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:24px; }
+.principi div { border-top:3px solid var(--arancio); padding-top:12px; }
+.principi p { margin:0; color:var(--tenue); }
+.figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+.scarica .carta { display:flex; flex-direction:column; gap:12px; }
+.scarica .carta p { flex:1; }
+.scarica .bottoni { display:flex; gap:8px; flex-wrap:wrap; }
+.nota { color:var(--tenue); font-size:15px; margin-top:18px; }
+footer { padding:36px 0 48px; color:var(--tenue); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; }
+footer a { color:var(--tenue); }
+.testo { max-width:780px; }
+.testo h2 { margin-top:1.6em; font-size:24px; }
+.testo h3 { margin-top:1.4em; }
+.testo p, .testo li { color:#2d2b27; }
+.guida { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0 60px; }
+.guida nav { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; font-size:14px; }
+.guida nav a { display:block; padding:4px 0; color:var(--tenue); text-decoration:none; }
+.guida nav a:hover { color:var(--blu); }
+.guida article section { padding:0 0 28px; border-bottom:1px solid var(--bordo); margin-bottom:28px; }
+.gb { display:inline-block; padding:0 6px; border:1px solid var(--bordo); border-radius:5px; background:#fff; font-size:.92em; white-space:nowrap; }
+kbd { font:13px ui-monospace,Consolas,monospace; padding:1px 5px; border:1px solid var(--bordo); border-bottom-width:2px; border-radius:4px; background:#fff; }
+.g-note { color:var(--tenue); font-size:15px; }
+table.g-keys td { padding:4px 14px 4px 0; }
+@media (max-width:900px) {
+  .hero .wrap, .figure2, .scarica, .principi { grid-template-columns:1fr; }
+  .griglia { grid-template-columns:1fr 1fr; }
+  nav.menu { display:none; }
+  .guida { grid-template-columns:1fr; } .guida nav { position:static; max-height:none; }
+}
+@media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../en/index.html"><img src="../img/icona.png" alt=""><span>Edo<b>Edit</b></span></a>
+  <nav class="menu"><a href="../en/index.html#cosa">Features</a><a href="../en/index.html#scarica">Download</a><a href="../en/guida.html">Guide</a><a href="../en/licenza.html">Licence</a></nav>
+  <div class="lingue"><a href="../guida.html" data-l="it" hreflang="it">IT</a><a href="../en/guida.html" data-l="en" hreflang="en" class=att>EN</a><a href="../es/guida.html" data-l="es" hreflang="es">ES</a><a href="../fr/guida.html" data-l="fr" hreflang="fr">FR</a></div>
+</div></header>
+<div class="wrap guida"><nav aria-label="Contents"><a href="#inizio">How EdoEdit looks</a><a href="#pubblicazione">Your publication</a><a href="#mese">An issue, step by step</a><a href="#numero">New issue, open and save</a><a href="#testata">Masthead, format and columns</a><a href="#articoli">Articles and columns</a><a href="#foto">Photos and logos</a><a href="#elementi">Titles, boxes and shapes</a><a href="#rubriche">Sections</a><a href="#tabelle">Tables</a><a href="#link">Links to websites and email</a><a href="#spostare">Moving elements and pages</a><a href="#incolla">Copy, cut and paste</a><a href="#redazione">The Newsroom menu</a><a href="#collegamento">Connection: with Google or without cloud</a><a href="#arrivo">Incoming articles</a><a href="#traduci">Translating a text</a><a href="#chiedi">Asking for an article</a><a href="#telefono">The newsroom on your phone</a><a href="#rubrica">The Address book</a><a href="#rimandati">Postponing to the next issue</a><a href="#verifica">Check (EdoCorrector)</a><a href="#bozze">Proofs to the proofreader (EdoReviser)</a><a href="#stili">Styles, hyphenation and aligned lines</a><a href="#lingue">Languages</a><a href="#pdf">Preview and PDF</a><a href="#stampa">Printing</a><a href="#spedisci">Sending the issue to readers</a><a href="#cassaforte">Vault and previous versions</a><a href="#aggiorna">Updates</a><a href="#tasti">Keyboard shortcuts</a><a href="#problemi">If something goes wrong</a></nav><article class="testo"><section id="inizio"><h2>How EdoEdit looks</h2>
+      <p>The screen has four parts:</p>
+      <ul><li><b>At the top</b>: <span class="gb">New ▾</span> (issue or publication), Open, Save, Paste, Undo, and on the right <span class="gb">Check</span>, <span class="gb">Newsroom ▾</span>, <span class="gb">Preview and PDF</span>, <span class="gb">Print</span>, <span class="gb">Publish</span>, <span class="gb">Send</span> and this <span class="gb">?</span>.</li>
+      <li><b>On the left</b>: the elements to put on the page (article, title, image, box, sections, shapes, logos, divider), the pages and the publication settings.</li>
+      <li><b>In the middle</b>: the pages of the issue. Zoom is at the bottom right.</li>
+      <li><b>On the right</b>: the options for what you have selected. With nothing selected: the pages, the issues folder, the vault, the publication you are working on and the program language.</li></ul>
+      <p>One click selects an element; a <b>double click</b> lets you write in it. <kbd>Esc</kbd> cancels what you are doing, <kbd>Ctrl+Z</kbd> goes back.</p>
+      <p>EdoEdit keeps your work by itself two seconds after every change: if you close it by mistake, it starts again where you were.</p></section><section id="pubblicazione"><h2>Your publication</h2>
+      <ul><li>The first time, EdoEdit asks what you want to do: <span class="gb">+ Create a new publication</span>, <span class="gb">Open a saved issue…</span> or <span class="gb">Try the sample issue</span> (to try things out without touching anything).</li>
+      <li><b>Create your publication</b>: a few steps, each with a ready-made value. The name, who publishes it, how often it comes out and what an issue is called (month, two months, season, or a free name such as “Christmas special”), the numbering (continuous or from 1 every year), the pages, the format, the columns, the masthead and the font. Next to it you see the first page as it will look.</li>
+      <li>Everything can be changed later, on the left in <span class="gb">Your publication</span>: name, issues, booklet printing, <b>address book groups</b> (you choose the names, and for each one whether it receives the issue, corrects the proofs, writes articles), connection and language. Changes apply to new issues; the ones already made reopen as they were.</li>
+      <li><b>As a booklet</b> (sheets folded in half) the pages must be a multiple of 4: Check looks at this. Without a booklet, any number of pages is fine.</li>
+      <li><b>Several publications on the same computer</b>: <span class="gb">New ▾</span> › <span class="gb">New publication</span>. Each one has its own address book, its own connection and its own settings. To switch from one to another: on the right (with nothing selected) <span class="gb">Publication</span> › <span class="gb">Change…</span>; at start-up EdoEdit asks which one you are working on.</li></ul>
+      </section><section id="mese"><h2>An issue, step by step</h2>
+      <ol class="g-steps">
+        <li><b>New issue</b> (at the top): prepares the next issue, with the same masthead and empty pages. <a href="#numero">How →</a></li>
+        <li><b>Ask your contributors for articles</b>, from your phone too. </li>
+        <li><b>Inbox</b>: articles arrive ready to use; <span class="gb">Place on the page ▸</span>. </li>
+        <li><b>Lay out</b>: articles, photos, titles, sections, tables. <a href="#articoli">Articles →</a> · <a href="#foto">Photos →</a></li>
+        <li><b>Check</b>: typos, overflowing text, widows, blurry photos. </li>
+        <li><b>Proofs</b> to the proofreader, then <span class="gb">Apply the chosen corrections</span>. </li>
+        <li><b>PDF for the print shop</b> and, if needed, a test <span class="gb">Print</span>. </li>
+        <li><b>Send</b> it to the readers in the Address book. </li>
+      </ol>
+      <p class="g-note">Steps 2, 3 and 8 use the connection with Google; without cloud you do them with your own email. <a href="#collegamento">Connection →</a></p>
+      <p class="g-note">Articles that don’t fit can be <b>postponed to the next issue</b>. <a href="#rimandati">How →</a></p></section><section id="numero"><h2>New issue, open and save</h2>
+      <ul><li><span class="gb">New ▾</span> › <span class="gb">New issue</span>: prepares the next issue (number and issue name move on by themselves, as chosen in Your publication) with the same masthead, the same styles and the same number of pages, empty. You can keep the last page with the sections.</li>
+      <li>Number, issue name and year are corrected on the left in <span class="gb">Number and month</span>; the masthead in <span class="gb">Masthead</span>.</li>
+      <li><span class="gb">Save</span> (<kbd>Ctrl+S</kbd>): the first time it asks for a name and folder, then it overwrites without asking. <span class="gb">Save as…</span> (<kbd>Ctrl+Shift+S</kbd>) makes a copy with another name.</li>
+      <li>The issues folder is changed on the right (with nothing selected): <span class="gb">Change…</span>. Save, Open and the PDFs start from there.</li>
+      <li>When you close with unsaved changes, EdoEdit asks <span class="gb">Save and close</span>, <span class="gb">Close without saving</span> or <span class="gb">Cancel</span>.</li>
+      <li>On top of this EdoEdit makes copies in the <b>vault</b> by itself. <a href="#cassaforte">Vault →</a></li></ul></section><section id="testata"><h2>Masthead, format and columns</h2>
+      <ul><li>On the left <span class="gb">Masthead</span>: the two parts of the name with their colours, the size, the subtitle, the logos and the header of the inside pages. The <b>preview</b> next to it shows the effect of every change straight away.</li>
+      <li>In the same window, <span class="gb">Format and columns</span>: A4, A5, A3 or Letter, and 1 to 5 columns per page. When you change format or columns EdoEdit adapts articles, photos and boxes; then it is worth checking with Check.</li>
+      <li><b>A page with different columns</b> (for example the cover with 4 and the last page with 2): on the left <span class="gb">Columns</span>, then for each page the number of columns, or “like the others”.</li></ul>
+       </section><section id="articoli"><h2>Articles and columns</h2>
+      <ul><li>On the left <span class="gb">Article</span>: paste the text (<kbd>Ctrl+V</kbd>), choose how many columns and click on the page where it starts. A dashed <b>outline</b> appears for you to place.</li>
+      <li>If the text doesn’t fit, the red label <span class="gb">Continue ▸</span> appears: one click and it carries on in the next column or on another page (you choose which). On pages that are not next to each other EdoEdit writes “continued on page” and “continued from page” by itself.</li>
+      <li><b>Double click</b> on a column: the article text opens for editing. The window closes by itself (with the text saved) when you click another element or an empty part of the page.</li>
+      <li><b>Article background and border</b>: when a column is selected, on the right you choose the background colour, the border (thin, medium, thick, with its colour) and rounded corners.</li>
+      <li>To turn a line into a subheading: cursor on the line, then <span class="gb">Subheading in the text</span>. The same bar also has <span class="gb">🔗 Link</span> and <span class="gb">▦ Table</span>. <a href="#link">Links →</a> · <a href="#tabelle">Tables →</a></li>
+      <li>With a column selected, on the right: continue, link, remove the column, delete the whole article (or postpone it).</li></ul></section><section id="foto"><h2>Photos and logos</h2>
+      <ul><li>Paste the photo with <kbd>Ctrl+V</kbd> or drag it from the computer onto the page.</li>
+      <li>Click on the photo: on the right zoom, position, light, contrast, caption, border.</li>
+      <li><b>Crooked photo?</b> <span class="gb">Straighten</span> turns it by a few degrees (the photo gets just big enough not to leave empty corners). Photo turned on its side: <span class="gb">↺ 90°</span> or <span class="gb">↻ 90°</span>.</li>
+      <li><span class="gb">Text wraps around it</span>: the lines leave room for it, in articles and in boxes. Turn it off if the photo has to sit on top.</li>
+      <li>TIFF images can be inserted too.</li>
+      <li><span class="gb">Logos</span> (on the left): a library that stays on the computer for all issues. A photo is added with <span class="gb">Add to the logo library</span>.</li>
+      <li>“Low-resolution photo” in Check means that it would look blurry in print: make it smaller or ask for the original.</li></ul></section><section id="elementi"><h2>Titles, boxes and shapes</h2>
+      <ul><li><b>Title</b> and <b>Box</b>: double click and write directly on the page.</li>
+      <li><b>Shapes</b>: rectangle, rounded, circle; free from the columns, you can write inside them.</li>
+      <li><b>Divider</b>: a horizontal line between two articles, or a vertical one between two columns.</li>
+      <li><b>The text bar</b> (under the buttons) lights up while you write: highlight words and change font, size, bold, underline, colour, alignment; <span class="gb">🔗</span> adds a link and <span class="gb">▦</span> a table. <span class="gb">Done</span> or <kbd>Esc</kbd> to finish.</li>
+      <li>Boxes and sections: background of any colour, border colour and thickness.</li>
+      <li><b>Sections</b> (birthdays, contributors, notice board and the ones you create) have their own chapter. <a href="#rubriche">Sections →</a></li></ul></section><section id="rubriche"><h2>Sections</h2>
+      <ul><li>On the left <span class="gb">Sections ▾</span>: <i>Birthdays</i> (the birthdays of the issue, also by pasting a list such as “Paul Smith 12”), <i>Contributors</i> (in alphabetical order), <i>Notice board</i> (notices with photos) and the sections you create. Choose one and click on the column where it goes.</li>
+      <li><b>Double click</b> on a section (or on the right <span class="gb">Edit the entries…</span>): a table with one row per entry; <span class="gb">+ Add an entry</span> or <span class="gb">Add from a list…</span> to paste many at once. Entries sort themselves (by date, by day or alphabetically) or stay as you write them, with ↑ ↓.</li>
+      <li><span class="gb">New section…</span>: give it a name, start from a ready-made section (for example <i>Births</i>, <i>Graduations</i>, <i>Weddings</i>) or from an empty one, and choose:
+        <ul><li>the <b>layout</b>: List (one entry per line), In a line (names one after another), Cards (grid with photos);</li>
+        <li>the <b>fields</b> of each entry: first name, last name, day, date, place, photo, title, short text;</li>
+        <li>the <b>order</b>, the colours and what happens in the next issue: the section is <b>emptied</b> (new entries each time) or <b>kept</b> (to be updated).</li></ul>
+        The preview next to it shows the section with two sample entries. The new section appears in the <span class="gb">Sections ▾</span> menu.</li>
+      <li>Every section on the page keeps its own copy of the template: <span class="gb">Edit this section’s template…</span> changes that one only. <span class="gb">Your sections…</span> edits or deletes the templates; issues already made don’t change.</li></ul></section><section id="tabelle"><h2>Tables</h2>
+      <ul><li>In the article window <span class="gb">▦ Table</span>, or while writing in a box <span class="gb">▦</span> in the text bar: choose rows, columns, a header row and borders, then <span class="gb">Insert</span>.</li>
+      <li>A table copied from Excel, Word or an email and pasted into an article stays a table.</li>
+      <li>With the cursor inside the table its bar appears: <span class="gb">+ Row above</span>, <span class="gb">+ Row below</span>, <span class="gb">+ Col. left</span>, <span class="gb">+ Col. right</span>, <span class="gb">− Row</span>, <span class="gb">− Column</span>, <span class="gb">Merge →</span>, <span class="gb">Merge ↓</span>, <span class="gb">Split</span>, the cell colour, the header, the borders and <span class="gb">🗑 Remove the table</span>.</li>
+      <li>In an article a long table carries on in the next column, split between two rows, and repeats the header at the top.</li>
+      <li>10 columns at most.</li></ul></section><section id="link"><h2>Links to websites and email</h2>
+      <ul><li>Highlight the words and press <span class="gb">🔗 Link</span> (in the article window) or <span class="gb">🔗</span> (in the text bar): write the address of a website (www…) or an email. The text shown can be changed; if empty, the address is shown.</li>
+      <li>To change or remove it: cursor on the link, <span class="gb">🔗</span> and <span class="gb">Remove the link</span>.</li>
+      <li>Links are kept when you paste text from an email or a web page.</li>
+      <li>In the <b>light PDF</b> and in emails the link opens with a click; in the <b>PDF for the print shop</b> and on paper it stays normal text.</li></ul></section><section id="spostare"><h2>Moving elements and pages</h2>
+      <ul><li>Drag an element, onto another page too. Or on the right <span class="gb">Move to another page</span>: green = there is room, orange = it would overlap.</li>
+      <li>Several elements at once: <kbd>Shift</kbd>+click on each one, or drag a rectangle on an empty part of the page.</li>
+      <li>The <b>blue handles</b> widen and lengthen; you can see and grab them even when the element is covered by another one. <span class="gb">Free from the columns</span> lets you move it to the millimetre.</li>
+      <li><b>The side table</b> (the column next to the pages): drag an element there, or on the right <span class="gb">Put on the side table</span>, to keep it aside until you know where to put it. To put it back, drag the thumbnail onto a page (or click the thumbnail and then the page). A column of an article on the side table leaves the article and the text moves into the others. What is on the side table <b>doesn’t go into the PDF or the print</b>: EdoEdit warns you before the PDF.</li>
+      <li><span class="gb">Bring to front</span> / <span class="gb">Send to back</span>: what stays in front, for all elements (articles, images, titles, boxes, shapes). An element sent to the back under an article becomes a background: the text runs over it instead of around it; <span class="gb">Bring to front</span> puts it back as it was.</li>
+      <li>Pages: <span class="gb">+4 pages</span>, <span class="gb">−4 pages</span> and <span class="gb">Move pages</span> to change their order by dragging the thumbnails. </li></ul></section><section id="incolla"><h2>Copy, cut and paste</h2>
+      <ul><li>Select one or more elements: <span class="gb">Copy</span> (<kbd>Ctrl+C</kbd>) or <span class="gb">Cut</span> (<kbd>Ctrl+X</kbd>).</li>
+      <li><span class="gb">Paste</span> (<kbd>Ctrl+V</kbd>): the outline appears; click where to put it, on another page too. <kbd>Esc</kbd> cancels.</li>
+      <li>Text copied from an email while a box, a shape, a title or the notice board is selected: EdoEdit asks whether to put it in there or make a new article.</li>
+      <li>While you write inside a box, Paste puts the text where the cursor is.</li></ul></section><section id="redazione"><h2>The Newsroom menu</h2>
+      <p><span class="gb">Newsroom ▾</span> at the top gathers the work with people: <span class="gb">Inbox</span>, <span class="gb">Ask for an article</span>, <span class="gb">Proofs</span>, <span class="gb">Address book</span>, <span class="gb">Postponed</span> and <span class="gb">Connect the phone</span>.</p>
+      <p>The <b>small red number</b> on the button adds up the articles that have arrived and the corrections to apply.</p>
+      <p>Inbox, requests, proofs in the browser, sending and the phone go through the publication’s Google account: emails leave from there and articles and corrections arrive there. <a href="#collegamento">Connection →</a></p></section><section id="collegamento"><h2>Connection: with Google or without cloud</h2>
+      <p>EdoEdit can work <b>without cloud</b>, only on this computer, or <b>with Google</b>, with a Google account for the publication (free; a new account just for this is fine too). You choose in <span class="gb">Your publication</span> › <span class="gb">Connection</span> › <span class="gb">Change…</span>, and you can change it whenever you like.</p>
+      <ul><li><b>Without cloud</b>: you lay out, check, create the PDFs and print. Proofs go to the proofreader as a file to attach to an email. To send the issue, EdoEdit creates the light PDF and copies the addresses of everyone who receives it, to paste into the <b>Bcc</b> field of your email.</li>
+      <li><b>With Google</b>: form for authors, article requests, proofs corrected in the browser, sending to readers, PDF to the print shop, newsroom on the phone and translations.</li></ul>
+      <p>To connect Google the <span class="gb">Connection</span> window guides you through five steps:</p>
+      <ol class="g-steps"><li><span class="gb">Open script.google.com</span> with the publication’s account: an empty project opens.</li>
+      <li><span class="gb">Copy the script</span> (the publication’s name is already inside), delete what is in the project and paste; save with the disk icon.</li>
+      <li>Choose the function <b>configura</b> and press <b>Run</b>; grant the permissions (Google says “unsafe” only because the script is yours). The <b>key</b> is in the log.</li>
+      <li><b>Deploy</b> › <b>New deployment</b> › <b>Web app</b>, “Execute as: Me”, “Who has access: Anyone”: copy the URL ending with <code>/exec</code>.</li>
+      <li>Paste URL and key into EdoEdit and <span class="gb">Save</span>: EdoEdit tests the connection straight away.</li></ol>
+      <p class="g-note">When a new version of EdoEdit changes the script, copy it again and publish it with <b>Manage deployments</b> › pencil › <b>New version</b>: address and key stay the same.</p></section><section id="arrivo"><h2>Incoming articles</h2>
+      <ul><li>Authors write in a <b>form</b> from their phone or computer, without an account or password; the form makes the photos smaller.</li>
+      <li>In <span class="gb">Inbox</span>: title, author, notes and text. Choose the columns and <span class="gb">Place on the page ▸</span>: title, subheading, signature and photos with captions arrive.</li>
+      <li><span class="gb">🔗 Form link</span> copies the address to send by email or WhatsApp to anyone who wants to write on their own.</li>
+      <li><span class="gb">Mark as laid out</span> removes an article from the list of new ones.</li>
+      <li>Without cloud: articles you receive by email are pasted with <span class="gb">Article</span>.</li></ul>
+      </section><section id="traduci"><h2>Translating a text</h2>
+      <ul><li>In the article window, <span class="gb">🌐 Translate</span>: translates into the language of the texts the <b>selected text</b>, or <b>the whole article with its title and subheading</b> if nothing is selected. You can also delete the original and paste another text.</li>
+      <li>Original and translation are side by side: correct the translation if needed, then <span class="gb">Replace</span> or <span class="gb">Add at the end</span>. Bold, paragraphs and signature are kept.</li>
+      <li>In <span class="gb">Incoming articles</span>, <span class="gb">🌐 Translate</span> translates title, subheading, text and captions; <span class="gb">Show the original</span> goes back. <span class="gb">Place on the page ▸</span> uses the version you see.</li>
+      <li>Google Translate recognises the starting language, through the script connected to EdoEdit: it costs nothing, but it needs the connection with Google. Always reread names, roles and terms specific to your association or school.</li></ul></section><section id="chiedi"><h2>Asking for an article</h2>
+      <ul><li><span class="gb">Ask for an article</span>: choose one or more contributors from the Address book (or <span class="gb">+ New contributor</span>), the topic, the date, a message.</li>
+      <li>Each one receives an email with the <b>“Write your article”</b> button: the form opens with their name and the topic already filled in.</li>
+      <li><span class="gb">Requests</span>: who has already sent it, who is waiting, who is late. <span class="gb">Send a reminder</span>, <span class="gb">Mark as arrived</span> (if it arrived another way) or <span class="gb">Remove from the list</span>.</li>
+      <li>You can do all of this from your phone too. <a href="#telefono">Connect the phone →</a></li></ul>
+       </section><section id="telefono"><h2>The newsroom on your phone</h2>
+      <ol class="g-steps"><li><span class="gb">Newsroom ▾</span> › <span class="gb">Connect the phone</span>: choose a 4–8 digit PIN and <span class="gb">Create the QR code</span>.</li>
+      <li>On the phone open the camera, frame the QR code and tap the link (or have the link sent by email).</li>
+      <li>The first time it asks for the PIN. Then in Chrome: menu ⋮ › <b>Add to Home screen</b>.</li></ol>
+      <p>From the phone: ask for articles, see the requests, send reminders or remove a request (tap twice to confirm). It works with the computer switched off too.</p>
+      <p class="g-note">Lost your phone? <span class="gb">Disconnect the phone</span>: link and PIN stop working at once.</p>
+      </section><section id="rubrica"><h2>The Address book</h2>
+      <ul><li>All the addresses, divided into the publication’s <b>groups</b> (for example Members, Readers, Contributors, Proofreaders). A person can be in several groups: click the coloured labels.</li>
+      <li>Groups are created, renamed and ordered in <span class="gb">Your publication</span>: for each one you choose whether it <b>receives the issue</b>, <b>corrects the proofs</b>, <b>writes articles</b>. Sending follows the order of the groups.</li>
+      <li><span class="gb">Import from Google, Excel or vCard…</span>: the file exported from Google Contacts works as it is; you can take just one label. <span class="gb">Paste a list…</span> also accepts two columns copied from Excel.</li>
+      <li>Name and email are corrected by typing over them; ✕ removes the contact. <span class="gb">Export</span> creates a file for Excel.</li>
+      <li>With the connection with Google, a copy goes by itself to the publication’s Drive (the phone uses it too).</li></ul>
+      </section><section id="rimandati"><h2>Postponing to the next issue</h2>
+      <ul><li>When you delete an article, a box or a photo, EdoEdit asks: <span class="gb">Delete</span> or <span class="gb">Postpone to the next issue</span>.</li>
+      <li>You find them in <span class="gb">Newsroom ▾</span> › <span class="gb">Postponed</span>, each with a preview of how it looked on the page (click to enlarge it). <span class="gb">Place on the page ▸</span> and click where it goes: text, title and photos come back as they were.</li></ul>
+      </section><section id="verifica"><h2>Check (EdoCorrector)</h2>
+      <ul><li><span class="gb">Check</span> looks through the whole issue, without internet, in the language of the texts: wrong accents, repeated words, spaces, weekdays that don’t match the date, overflowing text, widows, blurry photos, elements beyond the margin, lines not aligned between columns.</li>
+      <li>It also warns you if a <b>font</b> used in the issue is not installed on this computer and, with booklet printing, if the pages are not a multiple of 4.</li>
+      <li>Overflowing text is also checked in boxes, shapes, titles and sections: the red label appears on the page, and <span class="gb">Widen ▸</span> restores the automatic height.</li>
+      <li>Red = to correct, yellow = to check, blue = advice. Click on a remark: EdoEdit goes to the spot and highlights it.</li>
+      <li><span class="gb">Fix</span> sorts out that spot; <b>quick fixes</b> first show all the spots in the issue with before and after.</li>
+      <li><span class="gb">Ignore</span> removes a remark that is fine as it is. <span class="gb">Precision check</span> adds the lines with spaces that are too wide.</li>
+      <li>It is worth doing before the proofs and before the PDF. It doesn’t replace the proofreader: it helps them.</li></ul>
+      </section><section id="bozze"><h2>Proofs to the proofreader (EdoReviser)</h2>
+      <ul><li><span class="gb">Proofs</span>: choose the proofreader and <span class="gb">Send the proofs</span>. They receive an email with <span class="gb">Open the proofs</span> and correct in the browser, next to the laid-out page, without installing anything. In articles they can also put words in bold or italics.</li>
+      <li>When they have finished, a red number appears on the button. <span class="gb">Review and apply ▸</span>: for every text what was removed (struck through in red), what was added (green) and the notes.</li>
+      <li>Until the proofreader has finished, <span class="gb">See the corrections made so far</span> is only for looking: applying them would close the proofs and their later corrections would not arrive.</li>
+      <li><span class="gb">Apply the chosen corrections</span>: the text is laid out again; <kbd>Ctrl+Z</kbd> undoes them all in one go. First EdoEdit puts a copy aside in the vault.</li>
+      <li>Corrections that arrived after you applied them: <span class="gb">Look for corrections that arrived later</span> compares with the current text and proposes only what is missing. If the proofreader sends you an .edorev file, <span class="gb">Open a corrections file</span> does the same.</li>
+      <li>Without internet or without cloud: <span class="gb">Create the proofs file</span> to attach to an email. The proofreader opens it in the browser and sends you back the .edorev file.</li></ul>
+      </section><section id="stili"><h2>Styles, hyphenation and aligned lines</h2>
+      <ul><li>On the left <span class="gb">Styles</span>: the <b>font</b> of the text, titles and masthead, then size and colour of the text, titles, subheadings, captions…; indent and space between paragraphs. Changing font makes lines break at different points: check with Check.</li>
+      <li><b>Hyphenation</b>: breaks words at the end of lines (pub-li-ca-tion) so justified lines stay even. It follows the language of the texts; it is turned off in Styles.</li>
+      <li><b>Lines aligned between columns</b> (grid): every line falls at the same height in all columns; subheadings and spaces take up whole lines. It is turned on in Styles or from Check with <span class="gb">Align the lines</span>.</li></ul>
+      </section><section id="lingue"><h2>Languages</h2>
+      <ul><li><b>Program language</b> (buttons, windows, guide): on the right with nothing selected, or in <span class="gb">Your publication</span>. EdoEdit reopens in the chosen language.</li>
+      <li><b>Language of the texts</b> of the issue (Italian, English, Spanish, French): in <span class="gb">Styles</span>. It is used to break lines correctly and for the checks in Check; it can be different from the program language.</li>
+      <li>The pages for authors and proofreaders and the publication’s emails use the program language.</li></ul></section><section id="pdf"><h2>Preview and PDF</h2>
+      <ul><li><span class="gb">Preview and PDF</span> shows the issue as it will come out in print, as facing pages or one at a time.</li>
+      <li><span class="gb">PDF for the print shop</span>: pages in the issue’s format, in order, photos up to 300 dpi (what printing needs).</li>
+      <li><span class="gb">Light PDF</span>: photos up to 150 dpi and clickable links, for email and WhatsApp.</li>
+      <li><b>Transparency in the PDF</b> (PNG images, in the image panel): <span class="gb">Automatic</span> keeps it if there is something coloured underneath, otherwise it puts white (lighter PDF); <span class="gb">Always keep</span> / <span class="gb">Remove</span> decide by hand.</li>
+      <li><b>PDF size</b>: at the bottom right EdoEdit tells you how heavy the two PDFs will be while you lay out (green light, orange heavy, red too much). A click shows the heaviest photos and you can choose a lower quality if needed. Photos go into the PDF already at the right size, with brightness and contrast already applied.</li>
+      <li>Before creating the PDF EdoEdit warns you if there is overflowing text or an empty page.</li>
+      <li><span class="gb">Send to the print shop…</span> (in the preview, with the connection with Google): the print PDF leaves by email from the publication’s account, with a message already written (number, pages, copies). The print shop’s address is written once only. Usually a <b>link</b> to download it is sent (the print PDF is heavy); the attachment only if you choose it and it is under 20 MB.</li>
+      <li>Sending the same issue again after a correction? The window tells you: the PDF on the Drive is replaced (same link, no duplicate) and the email asks the print shop to print only the corrected version.</li></ul>
+       </section><section id="stampa"><h2>Printing</h2>
+      <ul><li><span class="gb">Print</span> at the top (or <kbd>Ctrl+P</kbd>, or from the preview): one page per sheet, in order, without guides.</li>
+      <li>In the printer window choose the printer, the copies, which pages (for example 1-4) and, if possible, double-sided.</li>
+      <li>On narrow screens the button shows only the printer icon.</li></ul>
+      </section><section id="spedisci"><h2>Sending the issue to readers</h2>
+      <ul><li><b>Issue status</b>, at the top next to the name: “Not sent”, “PDF published, not sent”, “Sending”, “SENT on …” and “print shop ✓”. In red <b>“changed since”</b>: the published PDF is different from the open issue; a click on the tag and <span class="gb">Republish (no email)</span>.</li>
+      <li><span class="gb">Publish</span>: puts the PDF on the Drive with its link <b>without sending emails</b>. Open it from the link to check it, then <span class="gb">Send to readers…</span> sends exactly that one. If you find a mistake, correct it and republish: the link stays the same.</li>
+      <li><span class="gb">Send</span>: the groups that receive the issue are already ticked. <b>The groups at the top of the list go first</b> (the order is changed in Your publication).</li>
+      <li>Subject, message (<code>{nome}</code> becomes each person’s name) and signature; <b>link to download it</b> (suggested: light emails) or attached PDF. The choice is remembered.</li>
+      <li><b>Tidy sent mail</b> (usually ticked): after each round the copies of the emails to readers go to the Gmail bin; the list here and the test stay. Conversations where a reader replied stay.</li>
+      <li><b>One PDF per issue</b>: the first mailing publishes it on the Drive, the others use the one already published, with the same link. If you find a mistake, correct it and press <span class="gb">Replace it (without sending)…</span>: the link stays the same and leads to the corrected version (whoever received it as an attachment keeps the old one).</li>
+      <li>At the top there is also <span class="gb">Send to the print shop…</span>: the print PDF goes to the print shop, with the last sending remembered. <a href="#pdf">How →</a></li>
+      <li>First <span class="gb">Send a test to me</span>, then <span class="gb">Send…</span>: one single email per person, nobody sees the others’ addresses.</li>
+      <li>Gmail allows about 100 emails a day: EdoEdit sends 90, the others leave by themselves on the following days. The status is in “Latest mailings”.</li>
+      <li><b>Without cloud</b>: <span class="gb">Create the light PDF</span> and <span class="gb">Copy the addresses</span>, then send it yourself from your email putting the addresses in <b>Bcc</b>, so nobody sees the others’.</li></ul>
+      </section><section id="cassaforte"><h2>Vault and previous versions</h2>
+      <ul><li>EdoEdit puts a copy of the issue in the <b>vault</b> by itself: every 10 minutes of work, at every Save, before the PDF for the print shop, before corrections and when you send. It works without internet too.</li>
+      <li>On the right (with nothing selected) <span class="gb">Previous versions…</span>: the copies by day; <span class="gb">Open</span> reopens a version as a copy, without touching the work in progress.</li>
+      <li>If you choose as vault a folder synchronised with Google Drive (or a similar service), it also becomes an online backup.</li></ul></section><section id="aggiorna"><h2>Updates</h2>
+      <ul><li>When there is a new version, at start-up EdoEdit offers <span class="gb">Update now</span>.</li>
+      <li>You can also check by hand or install from a file: on the right (with nothing selected) <span class="gb">Check for updates</span> and <span class="gb">Update from a file…</span>.</li>
+      <li>Your work isn’t lost: the update only changes the program.</li></ul></section><section id="tasti"><h2>Keyboard shortcuts</h2>
+      <table class="g-keys">
+        <tr><td><kbd>Ctrl+S</kbd></td><td>Save</td></tr><tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Save as…</td></tr>
+        <tr><td><kbd>Ctrl+O</kbd></td><td>Open</td></tr>
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Undo / Redo</td></tr>
+        <tr><td><kbd>Ctrl+C</kbd> <kbd>Ctrl+X</kbd> <kbd>Ctrl+V</kbd></td><td>Copy, cut, paste</td></tr>
+        <tr><td><kbd>Ctrl+P</kbd></td><td>Print</td></tr><tr><td><kbd>Del</kbd></td><td>Delete (or postpone) the selected element</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cancel the current operation, close windows</td></tr>
+        <tr><td><kbd>F1</kbd></td><td>Open this guide</td></tr></table></section><section id="problemi"><h2>If something goes wrong</h2>
+      <ul><li><b>Red “Continue” label</b>: the text doesn’t fit. Continue the article, shorten the text or widen the column.</li>
+      <li><b>Lines break differently on another computer</b>: the font is missing there (Check tells you). Make the PDF on the computer that has the font, or choose another one in Styles.</li>
+      <li><b>“Google doesn’t give permission (error 401)”</b>: in the script, the deployment must have “Who has access: Anyone” and the address must end with <code>/exec</code>.</li>
+      <li><b>“The Google script needs updating”</b>: copy the script again from the <span class="gb">Connection</span> window and publish the “New version”. <a href="#collegamento">Connection →</a></li>
+      <li><b>Phone: “This link is no longer valid”</b>: a new QR code was created; frame the new one.</li>
+      <li><b>Phone: “Too many wrong PINs”</b>: wait a quarter of an hour.</li>
+      <li><b>You made a mistake</b>: <kbd>Ctrl+Z</kbd>, several times if needed; or a previous version from the vault.</li></ul>
+      <p>For everything else: note down what happens, ideally with a screenshot, and write to EdoEdit support (Mantra Software House).</p></section></article></div>
+<footer><div class="wrap">
+  <span>EdoEdit is a free program by Stefano Sala. Support: Mantra Software House.</span>
+  <a href="../en/licenza.html">Licence</a><a href="../en/privacy.html">Privacy</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
+</div></footer>
+
+</body></html>

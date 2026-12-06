@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy – EdoEdit</title><meta name="description" content="EdoEdit lays out newsletters and bulletins for associations and schools. Free, no ads, your data stays yours.">
+<link rel="icon" href="../img/icona.png"><link rel="alternate" hreflang="it" href="https://mantrasoftware.github.io/edoedit/privacy.html"><link rel="alternate" hreflang="en" href="https://mantrasoftware.github.io/edoedit/en/privacy.html"><link rel="alternate" hreflang="es" href="https://mantrasoftware.github.io/edoedit/es/privacy.html"><link rel="alternate" hreflang="fr" href="https://mantrasoftware.github.io/edoedit/fr/privacy.html">
+<meta property="og:title" content="Privacy – EdoEdit"><meta property="og:description" content="EdoEdit lays out newsletters and bulletins for associations and schools. Free, no ads, your data stays yours."><meta property="og:image" content="https://mantrasoftware.github.io/edoedit/img/app-en.jpg">
+<style>
+:root { --carta:#faf7f0; --carta2:#f2ece0; --inchiostro:#1d1d1b; --tenue:#5b5850; --blu:#1f4e9c; --arancio:#d9772b; --verde:#2e6b3f; --bordo:#e2dccd; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blu); }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em; }
+h2 { font-size:clamp(26px,3vw,36px); }
+h3 { font-size:20px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(250,247,240,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--bordo); }
+header.top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--inchiostro); font:700 22px Georgia,serif; }
+.logo img { width:40px; height:40px; }
+.logo b { color:var(--blu); }
+nav.menu { display:flex; gap:18px; margin-left:auto; }
+nav.menu a { color:var(--inchiostro); text-decoration:none; font-size:15px; }
+nav.menu a:hover { color:var(--blu); }
+.lingue { display:flex; gap:6px; }
+.lingue a { font-size:13px; text-decoration:none; color:var(--tenue); padding:3px 7px; border-radius:6px; border:1px solid transparent; }
+.lingue a.att { color:var(--inchiostro); border-color:var(--bordo); background:#fff; }
+.hero { padding:56px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; }
+.hero p.lead { font-size:19px; color:var(--tenue); margin:0 0 24px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:10px; background:var(--blu); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:0; }
+.btn:hover { background:#173d7c; }
+.btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
+.btn.chiaro:hover { background:var(--carta2); }
+.sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
+.sotto a { color:var(--tenue); }
+.finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
+.finestra .barra { height:26px; background:#ece6d8; display:flex; gap:7px; align-items:center; padding:0 10px; }
+.finestra .barra i { width:11px; height:11px; border-radius:50%; background:#d6cfbf; display:block; }
+.finestra img { display:block; width:100%; height:auto; }
+section { padding:64px 0; }
+section.alt { background:var(--carta2); border-top:1px solid var(--bordo); border-bottom:1px solid var(--bordo); }
+.griglia { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px; }
+.carta { background:#fff; border:1px solid var(--bordo); border-radius:12px; padding:20px; }
+.carta h3 { font-size:18px; margin-bottom:.35em; }
+.carta p { margin:0; font-size:15px; color:var(--tenue); }
+.principi { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:24px; }
+.principi div { border-top:3px solid var(--arancio); padding-top:12px; }
+.principi p { margin:0; color:var(--tenue); }
+.figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+.scarica .carta { display:flex; flex-direction:column; gap:12px; }
+.scarica .carta p { flex:1; }
+.scarica .bottoni { display:flex; gap:8px; flex-wrap:wrap; }
+.nota { color:var(--tenue); font-size:15px; margin-top:18px; }
+footer { padding:36px 0 48px; color:var(--tenue); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; }
+footer a { color:var(--tenue); }
+.testo { max-width:780px; }
+.testo h2 { margin-top:1.6em; font-size:24px; }
+.testo h3 { margin-top:1.4em; }
+.testo p, .testo li { color:#2d2b27; }
+.guida { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0 60px; }
+.guida nav { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; font-size:14px; }
+.guida nav a { display:block; padding:4px 0; color:var(--tenue); text-decoration:none; }
+.guida nav a:hover { color:var(--blu); }
+.guida article section { padding:0 0 28px; border-bottom:1px solid var(--bordo); margin-bottom:28px; }
+.gb { display:inline-block; padding:0 6px; border:1px solid var(--bordo); border-radius:5px; background:#fff; font-size:.92em; white-space:nowrap; }
+kbd { font:13px ui-monospace,Consolas,monospace; padding:1px 5px; border:1px solid var(--bordo); border-bottom-width:2px; border-radius:4px; background:#fff; }
+.g-note { color:var(--tenue); font-size:15px; }
+table.g-keys td { padding:4px 14px 4px 0; }
+@media (max-width:900px) {
+  .hero .wrap, .figure2, .scarica, .principi { grid-template-columns:1fr; }
+  .griglia { grid-template-columns:1fr 1fr; }
+  nav.menu { display:none; }
+  .guida { grid-template-columns:1fr; } .guida nav { position:static; max-height:none; }
+}
+@media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../en/index.html"><img src="../img/icona.png" alt=""><span>Edo<b>Edit</b></span></a>
+  <nav class="menu"><a href="../en/index.html#cosa">Features</a><a href="../en/index.html#scarica">Download</a><a href="../en/guida.html">Guide</a><a href="../en/licenza.html">Licence</a></nav>
+  <div class="lingue"><a href="../privacy.html" data-l="it" hreflang="it">IT</a><a href="../en/privacy.html" data-l="en" hreflang="en" class=att>EN</a><a href="../es/privacy.html" data-l="es" hreflang="es">ES</a><a href="../fr/privacy.html" data-l="fr" hreflang="fr">FR</a></div>
+</div></header>
+<section><div class="wrap testo"><h1>Privacy – EdoEdit</h1><h3>In short</h3><p>EdoEdit collects no personal data and the author has no servers. Issues, address book, articles and photos stay on your computer.</p><h3>Connection with Google</h3><p>If you choose to connect EdoEdit to Google, data travels between your computer and your Google account, through a script you create in your own account. The author neither receives nor sees it. Google’s privacy rules apply.</p><h3>Updates</h3><p>To know whether there is a new version, EdoEdit downloads from this site a small file with the latest version number. It sends none of your data; like any website, the service hosting it (GitHub) may log the IP address of the request.</p><h3>Data of the people in the address book</h3><p>Whoever uses EdoEdit for an association or a school handles other people’s data (email addresses, names, birthdays, photos) and is responsible for it under data protection laws such as the GDPR. Publishing photos or data of minors requires the consent of those with parental responsibility.</p><h3>Contact</h3><p>For any question: mantrasoftware2026@gmail.com.</p></div></section>
+<footer><div class="wrap">
+  <span>EdoEdit is a free program by Stefano Sala. Support: Mantra Software House.</span>
+  <a href="../en/licenza.html">Licence</a><a href="../en/privacy.html">Privacy</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
+</div></footer>
+
+</body></html>

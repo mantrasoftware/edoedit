@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdoEdit – maqueta el boletín de tu asociación, gratis</title><meta name="description" content="EdoEdit maqueta boletines y revistas de asociaciones y escuelas. Gratuito, sin publicidad, tus datos son tuyos.">
+<link rel="icon" href="../img/icona.png"><link rel="alternate" hreflang="it" href="https://mantrasoftware.github.io/edoedit/index.html"><link rel="alternate" hreflang="en" href="https://mantrasoftware.github.io/edoedit/en/index.html"><link rel="alternate" hreflang="es" href="https://mantrasoftware.github.io/edoedit/es/index.html"><link rel="alternate" hreflang="fr" href="https://mantrasoftware.github.io/edoedit/fr/index.html">
+<meta property="og:title" content="EdoEdit – maqueta el boletín de tu asociación, gratis"><meta property="og:description" content="EdoEdit maqueta boletines y revistas de asociaciones y escuelas. Gratuito, sin publicidad, tus datos son tuyos."><meta property="og:image" content="https://mantrasoftware.github.io/edoedit/img/app-es.jpg">
+<style>
+:root { --carta:#faf7f0; --carta2:#f2ece0; --inchiostro:#1d1d1b; --tenue:#5b5850; --blu:#1f4e9c; --arancio:#d9772b; --verde:#2e6b3f; --bordo:#e2dccd; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blu); }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em; }
+h2 { font-size:clamp(26px,3vw,36px); }
+h3 { font-size:20px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(250,247,240,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--bordo); }
+header.top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--inchiostro); font:700 22px Georgia,serif; }
+.logo img { width:40px; height:40px; }
+.logo b { color:var(--blu); }
+nav.menu { display:flex; gap:18px; margin-left:auto; }
+nav.menu a { color:var(--inchiostro); text-decoration:none; font-size:15px; }
+nav.menu a:hover { color:var(--blu); }
+.lingue { display:flex; gap:6px; }
+.lingue a { font-size:13px; text-decoration:none; color:var(--tenue); padding:3px 7px; border-radius:6px; border:1px solid transparent; }
+.lingue a.att { color:var(--inchiostro); border-color:var(--bordo); background:#fff; }
+.hero { padding:56px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; }
+.hero p.lead { font-size:19px; color:var(--tenue); margin:0 0 24px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:10px; background:var(--blu); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:0; }
+.btn:hover { background:#173d7c; }
+.btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
+.btn.chiaro:hover { background:var(--carta2); }
+.sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
+.sotto a { color:var(--tenue); }
+.finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
+.finestra .barra { height:26px; background:#ece6d8; display:flex; gap:7px; align-items:center; padding:0 10px; }
+.finestra .barra i { width:11px; height:11px; border-radius:50%; background:#d6cfbf; display:block; }
+.finestra img { display:block; width:100%; height:auto; }
+section { padding:64px 0; }
+section.alt { background:var(--carta2); border-top:1px solid var(--bordo); border-bottom:1px solid var(--bordo); }
+.griglia { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px; }
+.carta { background:#fff; border:1px solid var(--bordo); border-radius:12px; padding:20px; }
+.carta h3 { font-size:18px; margin-bottom:.35em; }
+.carta p { margin:0; font-size:15px; color:var(--tenue); }
+.principi { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:24px; }
+.principi div { border-top:3px solid var(--arancio); padding-top:12px; }
+.principi p { margin:0; color:var(--tenue); }
+.figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+.scarica .carta { display:flex; flex-direction:column; gap:12px; }
+.scarica .carta p { flex:1; }
+.scarica .bottoni { display:flex; gap:8px; flex-wrap:wrap; }
+.nota { color:var(--tenue); font-size:15px; margin-top:18px; }
+footer { padding:36px 0 48px; color:var(--tenue); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; }
+footer a { color:var(--tenue); }
+.testo { max-width:780px; }
+.testo h2 { margin-top:1.6em; font-size:24px; }
+.testo h3 { margin-top:1.4em; }
+.testo p, .testo li { color:#2d2b27; }
+.guida { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0 60px; }
+.guida nav { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; font-size:14px; }
+.guida nav a { display:block; padding:4px 0; color:var(--tenue); text-decoration:none; }
+.guida nav a:hover { color:var(--blu); }
+.guida article section { padding:0 0 28px; border-bottom:1px solid var(--bordo); margin-bottom:28px; }
+.gb { display:inline-block; padding:0 6px; border:1px solid var(--bordo); border-radius:5px; background:#fff; font-size:.92em; white-space:nowrap; }
+kbd { font:13px ui-monospace,Consolas,monospace; padding:1px 5px; border:1px solid var(--bordo); border-bottom-width:2px; border-radius:4px; background:#fff; }
+.g-note { color:var(--tenue); font-size:15px; }
+table.g-keys td { padding:4px 14px 4px 0; }
+@media (max-width:900px) {
+  .hero .wrap, .figure2, .scarica, .principi { grid-template-columns:1fr; }
+  .griglia { grid-template-columns:1fr 1fr; }
+  nav.menu { display:none; }
+  .guida { grid-template-columns:1fr; } .guida nav { position:static; max-height:none; }
+}
+@media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../es/index.html"><img src="../img/icona.png" alt=""><span>Edo<b>Edit</b></span></a>
+  <nav class="menu"><a href="../es/index.html#cosa">Qué hace</a><a href="../es/index.html#scarica">Descargar</a><a href="../es/guida.html">Guía</a><a href="../es/licenza.html">Licencia</a></nav>
+  <div class="lingue"><a href="../index.html" data-l="it" hreflang="it">IT</a><a href="../en/index.html" data-l="en" hreflang="en">EN</a><a href="../es/index.html" data-l="es" hreflang="es" class=att>ES</a><a href="../fr/index.html" data-l="fr" hreflang="fr">FR</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>El boletín de tu asociación, de la primera página al PDF</h1>
+    <p class="lead">EdoEdit coloca solo artículos y fotos en las columnas, revisa las erratas, envía las pruebas al corrector y te da el PDF para la imprenta. Gratuito, para asociaciones y escuelas.</p>
+    <a class="btn" id="scarica-so" href="#scarica" data-win="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe" data-mac="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Mac.dmg" data-linux="#scarica" data-twin="Descargar para Windows" data-tmac="Descargar para Mac" data-tlinux="Descargar para Linux">⬇ <span>Descargar EdoEdit</span></a>
+    <div class="sotto">Gratuito · Sin publicidad · Sin cuenta · Windows, Mac, Linux · <a href="#scarica">Otros sistemas</a></div>
+  </div>
+  <div class="finestra"><div class="barra"><i></i><i></i><i></i></div><img src="../img/app-es.jpg" alt="EdoEdit con el número de ejemplo abierto" width="1600" height="1000"></div>
+</div></section>
+<section class="alt" id="cosa"><div class="wrap">
+  <h2>Qué hace</h2>
+  <div class="griglia"><div class="carta"><h3>Maqueta solo</h3><p>Pegas el texto recibido por correo y eliges dónde ponerlo: líneas, columnas y páginas se colocan solas, también cuando el artículo continúa más adelante.</p></div><div class="carta"><h3>Listo en pocos minutos</h3><p>Un asistente prepara la cabecera, el formato (A4, A5, A3, Letter), las columnas y el tipo de letra. También hay un número de ejemplo para probar.</p></div><div class="carta"><h3>Secciones</h3><p>Felicidades, colaboradores, tablón, y las que creas tú: nacimientos, graduaciones, bodas, horarios. Con tablas y enlaces.</p></div><div class="carta"><h3>Revisar</h3><p>Antes de imprimir comprueba erratas, texto que no cabe, líneas sueltas, fotos borrosas y fechas que no cuadran.</p></div><div class="carta"><h3>Pruebas al corrector</h3><p>El corrector corrige desde el navegador, sin instalar nada. Tú ves cada cambio y lo aplicas con un clic.</p></div><div class="carta"><h3>PDF e impresión</h3><p>El PDF para la imprenta, uno ligero para correo y WhatsApp, y la impresión de prueba.</p></div><div class="carta"><h3>La redacción, si quieres</h3><p>Con una cuenta de Google gratuita: formulario para los autores, peticiones de artículos, envío a los lectores, también desde el móvil.</p></div><div class="carta"><h3>En cuatro idiomas</h3><p>Italiano, inglés, español y francés: programa, guía y revisiones.</p></div></div>
+  <div class="figure2">
+    <figure><div class="finestra"><img src="../img/rubriche-es.jpg" alt="La ventana Nueva sección, con la vista previa" loading="lazy" width="1600" height="1000"></div><figcaption>Nueva sección: eliges campos y disposición, la vista previa muestra el resultado.</figcaption></figure>
+    <figure><div class="finestra"><img src="../img/verifica-es.jpg" alt="Revisar comprueba el número antes de imprimir" loading="lazy" width="1600" height="1000"></div><figcaption>Revisar: cada observación lleva al punto que hay que arreglar.</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Pensado para quien lo hace por afición</h2>
+  <div class="principi"><div><h3>Gratuito</h3><p>Sin suscripción y sin publicidad.</p></div><div><h3>Tus datos son tuyos</h3><p>En tu ordenador y, si lo conectas, en tu cuenta de Google. Ningún servidor nuestro.</p></div><div><h3>Funciona sin internet</h3><p>Maquetación, Revisar, PDF e impresión no necesitan la red.</p></div></div>
+</div></section>
+<section class="alt" id="scarica"><div class="wrap">
+  <h2>Descargar EdoEdit</h2>
+  <p class="nota" style="margin-top:0">Versión 1.0.0-alpha.1</p>
+  <div class="scarica">
+    <div class="carta"><h3>Windows</h3><p>Windows 10 y 11. Abre el archivo descargado y sigue los pasos. Windows puede mostrar “Windows protegió su PC”: pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Ocurre porque EdoEdit, al ser gratuito, no tiene una firma digital de pago.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe">⬇ Descargar para Windows</a></div></div>
+    <div class="carta"><h3>Mac</h3><p>macOS 11 o posterior. Abre el archivo descargado y arrastra EdoEdit a Aplicaciones. La primera vez el Mac avisa de que no puede verificar al desarrollador: abre <b>Ajustes del Sistema › Privacidad y seguridad</b> y pulsa <b>Abrir igualmente</b>.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Mac.dmg">⬇ Descargar para Mac</a></div></div>
+    <div class="carta"><h3>Linux</h3><p>64 bits. <b>AppImage</b>: hazlo ejecutable (clic derecho › Propiedades › Permisos) y ábrelo. <b>.deb</b>: para Debian, Ubuntu, Mint y similares.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.AppImage">⬇ AppImage</a><a class="btn chiaro" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.deb">⬇ .deb</a></div></div>
+  </div>
+  <p class="nota">Pronto también en Microsoft Store. EdoEdit te avisa solo cuando hay una versión nueva.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Guía</h2>
+  <p>La misma guía que encuentras en el programa con la tecla F1.</p>
+  <a class="btn chiaro" href="guida.html">Leer la guía →</a>
+  <h2 style="margin-top:48px">Contacto y asistencia</h2>
+  <p>Para preguntas y avisos escribe a <a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>.</p>
+</div></section>
+<footer><div class="wrap">
+  <span>EdoEdit es un programa gratuito de Stefano Sala. Asistencia: Mantra Software House.</span>
+  <a href="../es/licenza.html">Licencia</a><a href="../es/privacy.html">Privacidad</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
+</div></footer>
+<script>
+(function(){ var ua=navigator.userAgent, p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  var so = /Win/i.test(p+ua) ? 'win' : /Mac/i.test(p+ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux|X11/i.test(p+ua) && !/Android/.test(ua) ? 'linux' : '';
+  var b=document.getElementById('scarica-so'); if(!b) return;
+  if(!so){ b.href='#scarica'; return; }
+  b.href=b.dataset[so]; b.querySelector('span').textContent=b.dataset['t'+so];
+})();
+</script>
+</body></html>

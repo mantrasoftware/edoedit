@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdoEdit – impaginare il giornalino dell’associazione, gratis</title><meta name="description" content="EdoEdit impagina giornalini, notiziari e bollettini di associazioni e scuole. Gratuito, senza pubblicità, i dati restano tuoi.">
+<link rel="icon" href="img/icona.png"><link rel="alternate" hreflang="it" href="https://mantrasoftware.github.io/edoedit/index.html"><link rel="alternate" hreflang="en" href="https://mantrasoftware.github.io/edoedit/en/index.html"><link rel="alternate" hreflang="es" href="https://mantrasoftware.github.io/edoedit/es/index.html"><link rel="alternate" hreflang="fr" href="https://mantrasoftware.github.io/edoedit/fr/index.html">
+<meta property="og:title" content="EdoEdit – impaginare il giornalino dell’associazione, gratis"><meta property="og:description" content="EdoEdit impagina giornalini, notiziari e bollettini di associazioni e scuole. Gratuito, senza pubblicità, i dati restano tuoi."><meta property="og:image" content="https://mantrasoftware.github.io/edoedit/img/app-it.jpg">
+<style>
+:root { --carta:#faf7f0; --carta2:#f2ece0; --inchiostro:#1d1d1b; --tenue:#5b5850; --blu:#1f4e9c; --arancio:#d9772b; --verde:#2e6b3f; --bordo:#e2dccd; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--carta); color:var(--inchiostro); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blu); }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+h1 { font-size:clamp(32px,4.4vw,52px); letter-spacing:-.01em; }
+h2 { font-size:clamp(26px,3vw,36px); }
+h3 { font-size:20px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(250,247,240,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--bordo); }
+header.top .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--inchiostro); font:700 22px Georgia,serif; }
+.logo img { width:40px; height:40px; }
+.logo b { color:var(--blu); }
+nav.menu { display:flex; gap:18px; margin-left:auto; }
+nav.menu a { color:var(--inchiostro); text-decoration:none; font-size:15px; }
+nav.menu a:hover { color:var(--blu); }
+.lingue { display:flex; gap:6px; }
+.lingue a { font-size:13px; text-decoration:none; color:var(--tenue); padding:3px 7px; border-radius:6px; border:1px solid transparent; }
+.lingue a.att { color:var(--inchiostro); border-color:var(--bordo); background:#fff; }
+.hero { padding:56px 0 40px; }
+.hero .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; }
+.hero p.lead { font-size:19px; color:var(--tenue); margin:0 0 24px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:10px; background:var(--blu); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:0; }
+.btn:hover { background:#173d7c; }
+.btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
+.btn.chiaro:hover { background:var(--carta2); }
+.sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
+.sotto a { color:var(--tenue); }
+.finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
+.finestra .barra { height:26px; background:#ece6d8; display:flex; gap:7px; align-items:center; padding:0 10px; }
+.finestra .barra i { width:11px; height:11px; border-radius:50%; background:#d6cfbf; display:block; }
+.finestra img { display:block; width:100%; height:auto; }
+section { padding:64px 0; }
+section.alt { background:var(--carta2); border-top:1px solid var(--bordo); border-bottom:1px solid var(--bordo); }
+.griglia { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px; }
+.carta { background:#fff; border:1px solid var(--bordo); border-radius:12px; padding:20px; }
+.carta h3 { font-size:18px; margin-bottom:.35em; }
+.carta p { margin:0; font-size:15px; color:var(--tenue); }
+.principi { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:24px; }
+.principi div { border-top:3px solid var(--arancio); padding-top:12px; }
+.principi p { margin:0; color:var(--tenue); }
+.figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+figure { margin:0; }
+figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+.scarica .carta { display:flex; flex-direction:column; gap:12px; }
+.scarica .carta p { flex:1; }
+.scarica .bottoni { display:flex; gap:8px; flex-wrap:wrap; }
+.nota { color:var(--tenue); font-size:15px; margin-top:18px; }
+footer { padding:36px 0 48px; color:var(--tenue); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; }
+footer a { color:var(--tenue); }
+.testo { max-width:780px; }
+.testo h2 { margin-top:1.6em; font-size:24px; }
+.testo h3 { margin-top:1.4em; }
+.testo p, .testo li { color:#2d2b27; }
+.guida { display:grid; grid-template-columns:250px 1fr; gap:40px; padding:40px 0 60px; }
+.guida nav { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; font-size:14px; }
+.guida nav a { display:block; padding:4px 0; color:var(--tenue); text-decoration:none; }
+.guida nav a:hover { color:var(--blu); }
+.guida article section { padding:0 0 28px; border-bottom:1px solid var(--bordo); margin-bottom:28px; }
+.gb { display:inline-block; padding:0 6px; border:1px solid var(--bordo); border-radius:5px; background:#fff; font-size:.92em; white-space:nowrap; }
+kbd { font:13px ui-monospace,Consolas,monospace; padding:1px 5px; border:1px solid var(--bordo); border-bottom-width:2px; border-radius:4px; background:#fff; }
+.g-note { color:var(--tenue); font-size:15px; }
+table.g-keys td { padding:4px 14px 4px 0; }
+@media (max-width:900px) {
+  .hero .wrap, .figure2, .scarica, .principi { grid-template-columns:1fr; }
+  .griglia { grid-template-columns:1fr 1fr; }
+  nav.menu { display:none; }
+  .guida { grid-template-columns:1fr; } .guida nav { position:static; max-height:none; }
+}
+@media (max-width:560px) { .griglia { grid-template-columns:1fr; } }
+</style><script>
+(function(){ try { if (localStorage.getItem('edoedit-sito-lingua')) return; var l=(navigator.language||'it').slice(0,2);
+  if (l!=='it' && ['en','es','fr'].indexOf(l)>=0 && !/\/(en|es|fr)\//.test(location.pathname)) location.replace(l+'/'); } catch(e){} })();
+document.addEventListener('click',function(e){ var a=e.target.closest('.lingue a'); if(a) try{ localStorage.setItem('edoedit-sito-lingua',a.dataset.l); }catch(x){} });
+</script></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="img/icona.png" alt=""><span>Edo<b>Edit</b></span></a>
+  <nav class="menu"><a href="index.html#cosa">Cosa fa</a><a href="index.html#scarica">Scarica</a><a href="guida.html">Guida</a><a href="licenza.html">Licenza</a></nav>
+  <div class="lingue"><a href="index.html" data-l="it" hreflang="it" class=att>IT</a><a href="en/index.html" data-l="en" hreflang="en">EN</a><a href="es/index.html" data-l="es" hreflang="es">ES</a><a href="fr/index.html" data-l="fr" hreflang="fr">FR</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Il giornalino della tua associazione, dalla prima pagina al PDF</h1>
+    <p class="lead">EdoEdit sistema da solo articoli e foto nelle colonne, controlla i refusi, manda le bozze al correttore e ti dà il PDF per la tipografia. Gratuito, per associazioni e scuole.</p>
+    <a class="btn" id="scarica-so" href="#scarica" data-win="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe" data-mac="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Mac.dmg" data-linux="#scarica" data-twin="Scarica per Windows" data-tmac="Scarica per Mac" data-tlinux="Scarica per Linux">⬇ <span>Scarica EdoEdit</span></a>
+    <div class="sotto">Gratuito · Nessuna pubblicità · Nessun account · Windows, Mac, Linux · <a href="#scarica">Altri sistemi</a></div>
+  </div>
+  <div class="finestra"><div class="barra"><i></i><i></i><i></i></div><img src="img/app-it.jpg" alt="EdoEdit con il numero di esempio aperto" width="1600" height="1000"></div>
+</div></section>
+<section class="alt" id="cosa"><div class="wrap">
+  <h2>Cosa fa</h2>
+  <div class="griglia"><div class="carta"><h3>Impagina da solo</h3><p>Incolli il testo arrivato per email e scegli dove metterlo: righe, colonne e pagine si sistemano da sole, anche quando l’articolo continua più avanti.</p></div><div class="carta"><h3>Pronto in pochi minuti</h3><p>Una procedura guidata prepara la testata, il formato (A4, A5, A3, Letter), le colonne e il carattere. C’è anche un numero di esempio per provare.</p></div><div class="carta"><h3>Rubriche</h3><p>Auguri, collaboratori, bacheca, e quelle che crei tu: nascite, lauree, matrimoni, orari. Tabelle e link compresi.</p></div><div class="carta"><h3>Verifica</h3><p>Prima di stampare controlla refusi, testo che non entra, righe isolate, foto sgranate e date che non tornano.</p></div><div class="carta"><h3>Bozze al correttore</h3><p>Il correttore corregge dal browser, senza installare niente. Tu vedi ogni modifica e la applichi con un clic.</p></div><div class="carta"><h3>PDF e stampa</h3><p>Il PDF per la tipografia, quello leggero per email e WhatsApp, e la stampa di prova.</p></div><div class="carta"><h3>La redazione, se vuoi</h3><p>Con un account Google gratuito: modulo per gli autori, richieste di articoli, spedizione ai lettori, anche dal telefono.</p></div><div class="carta"><h3>In quattro lingue</h3><p>Italiano, inglese, spagnolo e francese: programma, guida e controlli.</p></div></div>
+  <div class="figure2">
+    <figure><div class="finestra"><img src="img/rubriche-it.jpg" alt="La finestra Nuova rubrica, con l’anteprima" loading="lazy" width="1600" height="1000"></div><figcaption>Nuova rubrica: scegli campi e disposizione, l’anteprima mostra il risultato.</figcaption></figure>
+    <figure><div class="finestra"><img src="img/verifica-it.jpg" alt="Verifica controlla il numero prima della stampa" loading="lazy" width="1600" height="1000"></div><figcaption>Verifica: ogni osservazione porta al punto da sistemare.</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Pensato per chi lo fa per passione</h2>
+  <div class="principi"><div><h3>Gratuito</h3><p>Nessun abbonamento e nessuna pubblicità.</p></div><div><h3>I dati restano tuoi</h3><p>Sul tuo computer e, se lo colleghi, sul tuo account Google. Nessun server nostro.</p></div><div><h3>Funziona anche senza internet</h3><p>Impaginazione, Verifica, PDF e stampa non hanno bisogno della rete.</p></div></div>
+</div></section>
+<section class="alt" id="scarica"><div class="wrap">
+  <h2>Scarica EdoEdit</h2>
+  <p class="nota" style="margin-top:0">Versione 1.0.0-alpha.1</p>
+  <div class="scarica">
+    <div class="carta"><h3>Windows</h3><p>Windows 10 e 11. Apri il file scaricato e segui i passi. Windows può mostrare “PC protetto da Windows”: premi <b>Ulteriori informazioni</b> e poi <b>Esegui comunque</b>. Succede perché EdoEdit, essendo gratuito, non ha una firma digitale a pagamento.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe">⬇ Scarica per Windows</a></div></div>
+    <div class="carta"><h3>Mac</h3><p>macOS 11 o successivi. Apri il file scaricato e trascina EdoEdit in Applicazioni. Al primo avvio il Mac avvisa che non può verificare lo sviluppatore: apri <b>Impostazioni di Sistema › Privacy e sicurezza</b> e premi <b>Apri comunque</b>.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Mac.dmg">⬇ Scarica per Mac</a></div></div>
+    <div class="carta"><h3>Linux</h3><p>64 bit. <b>AppImage</b>: rendilo eseguibile (tasto destro › Proprietà › Permessi) e aprilo. <b>.deb</b>: per Debian, Ubuntu, Mint e simili.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.AppImage">⬇ AppImage</a><a class="btn chiaro" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.deb">⬇ .deb</a></div></div>
+  </div>
+  <p class="nota">Presto anche nel Microsoft Store. EdoEdit ti avvisa da solo quando c’è una versione nuova.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Guida</h2>
+  <p>La stessa guida che trovi nel programma con il tasto F1.</p>
+  <a class="btn chiaro" href="guida.html">Leggi la guida →</a>
+  <h2 style="margin-top:48px">Contatti e assistenza</h2>
+  <p>Per domande e segnalazioni scrivi a <a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>.</p>
+</div></section>
+<footer><div class="wrap">
+  <span>EdoEdit è un programma gratuito di Stefano Sala. Assistenza: Mantra Software House.</span>
+  <a href="licenza.html">Licenza</a><a href="privacy.html">Privacy</a><a href="mailto:mantrasoftware2026@gmail.com">mantrasoftware2026@gmail.com</a>
+</div></footer>
+<script>
+(function(){ var ua=navigator.userAgent, p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  var so = /Win/i.test(p+ua) ? 'win' : /Mac/i.test(p+ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux|X11/i.test(p+ua) && !/Android/.test(ua) ? 'linux' : '';
+  var b=document.getElementById('scarica-so'); if(!b) return;
+  if(!so){ b.href='#scarica'; return; }
+  b.href=b.dataset[so]; b.querySelector('span').textContent=b.dataset['t'+so];
+})();
+</script>
+</body></html>

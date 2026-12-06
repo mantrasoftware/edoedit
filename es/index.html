@@ -32,6 +32,7 @@ nav.menu a:hover { color:var(--blu); }
 .btn:hover { background:#173d7c; }
 .btn.chiaro { background:#fff; color:var(--inchiostro); border:1px solid var(--bordo); }
 .btn.chiaro:hover { background:var(--carta2); }
+ms-store-badge { display:inline-block; vertical-align:middle; }
 .sotto { margin-top:12px; font-size:14px; color:var(--tenue); }
 .sotto a { color:var(--tenue); }
 .finestra { border-radius:12px; overflow:hidden; box-shadow:0 18px 50px rgba(40,30,10,.18), 0 2px 6px rgba(40,30,10,.08); border:1px solid var(--bordo); background:#fff; }
@@ -111,11 +112,12 @@ table.g-keys td { padding:4px 14px 4px 0; }
   <h2>Descargar EdoEdit</h2>
   <p class="nota" style="margin-top:0">Versión 1.0.0-alpha.1</p>
   <div class="scarica">
-    <div class="carta"><h3>Windows</h3><p>Windows 10 y 11. Abre el archivo descargado y sigue los pasos. Windows puede mostrar “Windows protegió su PC”: pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Ocurre porque EdoEdit, al ser gratuito, no tiene una firma digital de pago.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe">⬇ Descargar para Windows</a></div></div>
+    <div class="carta"><h3>Windows</h3><p>Windows 10 y 11. Desde <b>Microsoft Store</b> se instala y se actualiza solo, sin avisos. Con el <b>instalador</b>, abre el archivo descargado y sigue los pasos. Windows puede mostrar “Windows protegió su PC”: pulsa <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Ocurre porque EdoEdit, al ser gratuito, no tiene una firma digital de pago.</p><div class="bottoni"><ms-store-badge productid="9N662CN3HX8T" productname="EdoEdit" window-mode="direct" theme="dark" language="es" animation="on"></ms-store-badge><noscript><a class="btn" href="https://apps.microsoft.com/detail/9N662CN3HX8T">Microsoft Store</a></noscript><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Windows.exe">⬇ Descargar el instalador</a></div></div>
     <div class="carta"><h3>Mac</h3><p>macOS 11 o posterior. Abre el archivo descargado y arrastra EdoEdit a Aplicaciones. La primera vez el Mac avisa de que no puede verificar al desarrollador: abre <b>Ajustes del Sistema › Privacidad y seguridad</b> y pulsa <b>Abrir igualmente</b>.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Mac.dmg">⬇ Descargar para Mac</a></div></div>
     <div class="carta"><h3>Linux</h3><p>64 bits. <b>AppImage</b>: hazlo ejecutable (clic derecho › Propiedades › Permisos) y ábrelo. <b>.deb</b>: para Debian, Ubuntu, Mint y similares.</p><div class="bottoni"><a class="btn" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.AppImage">⬇ AppImage</a><a class="btn chiaro" href="https://github.com/mantrasoftware/edoedit/releases/latest/download/EdoEdit-Linux.deb">⬇ .deb</a></div></div>
   </div>
-  <p class="nota">Pronto también en Microsoft Store. EdoEdit te avisa solo cuando hay una versión nueva.</p>
+  <p class="nota">EdoEdit te avisa solo cuando hay una versión nueva.</p>
+  <script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
 </div></section>
 <section><div class="wrap">
   <h2>Guía</h2>

@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="edoedit-version" content="1.0.0-alpha.1">
+<meta name="edoedit-version" content="1.0.0-alpha.2">
 <meta name="edoedit-native" content="0.4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EdoEdit 1.0 prova</title>
@@ -7198,10 +7198,12 @@ EE.ICON_EDOEDIT = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 2
     return true;
   }
 
-  /* 1.0: due canali. Il Notiziario di Edoardo resta sul Drive (script Google, come sempre);
-     tutte le altre pubblicazioni prendono gli aggiornamenti dal sito (aggiornamenti/latest.json). */
+  /* 1.0: tutti prendono gli aggiornamenti dal sito (aggiornamenti/latest.json), anche il Notiziario
+     (dalla 1.0.0-alpha.2: sul Drive del Notiziario ci sono solo le 0.9, che la 1.0 non vede come più nuove).
+     checkDrive resta per chi volesse tornare a pubblicare sul Drive. La copia del Microsoft Store
+     non ha installUpdate: lì gli aggiornamenti li porta lo Store. */
   U.SITO = 'https://mantrasoftware.github.io/edoedit/';
-  U.canale = () => (EE.generico && EE.generico()) ? 'sito' : 'drive';
+  U.canale = () => 'sito';
   U.check = async (silent) => U.canale() === 'sito' ? U.checkSito(silent) : U.checkDrive(silent);
 
   U.checkSito = async (silent) => {
@@ -14106,6 +14108,8 @@ EE.ICON_EDOEDIT = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 2
     EE.stato.init();
     EE.updater.afterStart();
     EE.vault.init();
+    // nuova versione di EdoEdit sul sito: controllo all'avvio, anche senza collegamento a Google
+    setTimeout(() => EE.updater.check(true).catch(() => { }), 4000);
     const pb = $('[data-cmd="paste"]');
     if (pb) pb.addEventListener('mousedown', (e) => { if (S.editingObj) e.preventDefault(); });
     // articoli in arrivo: controllo all'avvio e ogni 5 minuti
@@ -14116,8 +14120,6 @@ EE.ICON_EDOEDIT = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 2
       // correzioni delle bozze arrivate
       const checkRev = () => EE.reviser.refresh().catch(() => { });
       checkRev(); setInterval(checkRev, 5 * 60 * 1000);
-      // nuova versione di EdoEdit pubblicata sul Drive del Notiziario
-      setTimeout(() => EE.updater.check(true).catch(() => { }), 4000);
       // rubrica: se su questo PC è vuota la riprende dalla copia sul Drive
       // e se non serviva, una volta al giorno aggiorna la copia sul Drive (la legge anche il telefono)
       EE.rubrica.restoreIfEmpty().then(async (restored) => {

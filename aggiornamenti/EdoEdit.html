@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="edoedit-version" content="1.0.0-alpha.3">
+<meta name="edoedit-version" content="1.0.0-alpha.4">
 <meta name="edoedit-native" content="0.4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EdoEdit 1.0 prova</title>
@@ -4149,15 +4149,58 @@ ${Math.abs(doc.settings.page.w - 210) < 1e-6 ? '' : `.spread.single.right, .pv-p
   };
 
   /* ---------- Salvataggio automatico (IndexedDB, solo su questo PC) ---------- */
-  const DB = 'edoedit-universale', STORE = 'kv';
-  const db = () => new Promise((resolve, reject) => {
+  const DB = 'edoedit-universale', DB09 = 'edoedit', STORE = 'kv';
+  const apri = (nome) => new Promise((resolve, reject) => {
     try {
-      const r = indexedDB.open(DB, 1);
+      const r = indexedDB.open(nome, 1);
       r.onupgradeneeded = () => r.result.createObjectStore(STORE);
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
     } catch (e) { reject(e); }
   });
+  /* 1.0.0-alpha.4: chi passa dalla 0.9 alla 1.0 sullo stesso PC (il Notiziario di Edoardo) ritrova i suoi dati.
+     La 0.9 tiene le sue memorie nell'archivio "edoedit", la 1.0 in "edoedit-universale" (nome scelto per le prove).
+     Al primo avvio: se c'è l'archivio della 0.9 e quello della 1.0 non ha né collegamento né rubrica,
+     la 1.0 lo svuota e ci copia tutto quello della 0.9 (rubrica, collegamento Google, tipografia, cassaforte,
+     numero aperto…). La 0.9 non viene toccata: si può sempre tornare indietro. Si fa una volta sola. */
+  const SEGNO09 = 'daVersione09';
+  const da09 = async () => {
+    try {
+      if (!indexedDB.databases) return;
+      if (!(await indexedDB.databases()).some(x => x.name === DB09)) return;
+      const d = await apri(DB);
+      const leggi = (k) => new Promise((res) => {
+        const g = d.transaction(STORE, 'readonly').objectStore(STORE).get(k);
+        g.onsuccess = () => res(g.result ?? null); g.onerror = () => res(null);
+      });
+      const segna = (v) => new Promise((res) => {
+        const tx = d.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(v, SEGNO09);
+        tx.oncomplete = res; tx.onerror = res;
+      });
+      if (await leggi(SEGNO09)) { d.close(); return; }
+      const inbox = await leggi('inbox'), rub = await leggi('rubrica');
+      const usata = (inbox && (inbox.url || inbox.modo)) || (Array.isArray(rub) && rub.length);
+      if (usata) { await segna({ quando: new Date().toISOString(), importati: 0 }); d.close(); return; }
+      const v = await apri(DB09);
+      const voci = await new Promise((res) => {
+        const out = [], c = v.transaction(STORE, 'readonly').objectStore(STORE).openCursor();
+        c.onsuccess = () => { const x = c.result; if (x) { out.push([x.key, x.value]); x.continue(); } else res(out); };
+        c.onerror = () => res(out);
+      });
+      v.close();
+      if (!voci.length) { await segna({ quando: new Date().toISOString(), importati: 0 }); d.close(); return; }
+      await new Promise((res, rej) => {
+        const tx = d.transaction(STORE, 'readwrite'), st = tx.objectStore(STORE);
+        st.clear();
+        for (const [k, val] of voci) st.put(val, k);
+        st.put({ quando: new Date().toISOString(), importati: voci.length }, SEGNO09);
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+      d.close();
+    } catch (e) { }
+  };
+  let migrazione = null;
+  const db = async () => { await (migrazione || (migrazione = da09())); return apri(DB); };
   EE.autosave = async (doc, meta) => {
     try {
       const d = await db();

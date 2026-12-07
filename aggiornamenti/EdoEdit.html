@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="edoedit-version" content="1.0.0-alpha.2">
+<meta name="edoedit-version" content="1.0.0-alpha.3">
 <meta name="edoedit-native" content="0.4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EdoEdit 1.0 prova</title>
@@ -1795,6 +1795,17 @@ window.EE = window.EE || {};
      paragrafi <p>, sottotitoli <h3>, elenchi, b/i/u, a capo, immagini interne (solo con data-asset) */
   EE.cleanHTML = (html, opts = {}) => {
     const src = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html').body;
+    /* 1.0: testo "preformattato" (blocchi <pre>, email in testo semplice mostrate dalla webmail,
+       pagine con white-space: pre): gli a capo sono veri, quindi lo trattiamo come testo semplice,
+       con la stessa regola di textToHTML (riga vuota = nuovo paragrafo, prima riga corta = titolo) */
+    for (const el of Array.from(src.querySelectorAll('pre, [style*="white-space"]'))) {
+      if (!src.contains(el)) continue;
+      const pre = el.tagName === 'PRE' || /white-space\s*:\s*pre/i.test(el.getAttribute('style') || '');
+      if (!pre || !/\n/.test(el.textContent)) continue;
+      const div = src.ownerDocument.createElement('div');
+      div.innerHTML = EE.textToHTML(el.textContent);
+      el.replaceWith(div);
+    }
     const out = document.createElement('div');
     let cur = null; // paragrafo in costruzione
 

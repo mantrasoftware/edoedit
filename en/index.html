@@ -51,6 +51,11 @@ section.alt { background:var(--carta2); border-top:1px solid var(--bordo); borde
 .figure2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
 figure { margin:0; }
 figcaption { font-size:14px; color:var(--tenue); margin-top:10px; }
+.video { max-width:960px; margin:0 auto; text-align:center; }
+.video p.lead { color:var(--tenue); margin:0 0 22px; }
+.video .finestra video { display:block; width:100%; height:auto; background:#000; aspect-ratio:16/9; }
+.video .yt { margin-top:14px; font-size:15px; }
+.video .yt a { color:var(--tenue); }
 .scarica { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
 .scarica .carta { display:flex; flex-direction:column; gap:12px; }
 .scarica .carta p { flex:1; }
@@ -95,6 +100,15 @@ table.g-keys td { padding:4px 14px 4px 0; }
     <div class="sotto">Free · No ads · No account · Windows, Mac, Linux · <a href="#scarica">Other systems</a></div>
   </div>
   <div class="finestra"><div class="barra"><i></i><i></i><i></i></div><img src="../img/app-en.jpg" alt="EdoEdit with the sample issue open" width="1600" height="1000"></div>
+</div></section>
+<section id="video"><div class="wrap video">
+  <h2>EdoEdit in one minute</h2>
+  <p class="lead">From articles arriving by email to the printed newsletter: see how it works.</p>
+  <div class="finestra"><video controls playsinline preload="none" poster="../video/video-en.jpg" width="1920" height="1080">
+    <source src="../video/video-en.mp4" type="video/mp4">
+    <track kind="subtitles" src="../video/video-en.vtt" srclang="en" label="Subtitles">
+  </video></div>
+  
 </div></section>
 <section class="alt" id="cosa"><div class="wrap">
   <h2>Features</h2>
